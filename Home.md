@@ -9,10 +9,10 @@ It helps with the following types of programming tasks:
    `Package.go` file;
  * the generation of a Go `Module.go` file that *promotes* the exported
    interfaces for all the packages in the module;
- * the parsing, validation and formatting of Crater Dog Syntax Notation™ (CDSN)
-   files containing language definitions;
- * the generation of a set of packages defining a parser and formatter for a
-   language defined using CDSN.
+ * the parsing, validation and formatting of a Crater Dog Syntax Notation™
+   `Syntax.cdsn` file containing language definitions;
+ * the generation of a set of packages defining a parser, validator and
+   formatter for a `Syntax.cdsn` file.
 
 ### Getting Started
 To install the development tools do the following:

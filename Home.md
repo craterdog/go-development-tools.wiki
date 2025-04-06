@@ -3,14 +3,14 @@
 ### Overview
 This `github` project provides command-line tools for Go development projects.
 It helps with the following types of programming tasks:
- * the parsing, validation and formatting of Go `Package.go` files containing
-   class model definitions;
+ * the parsing, validation and formatting of a Go `Package.go` file containing
+   a class model definition;
  * the generation of a class template file for each class defined in a
    `Package.go` file;
  * the generation of a Go `Module.go` file that *promotes* the exported
    interfaces for all the packages in the module;
  * the parsing, validation and formatting of a Crater Dog Syntax Notation™
-   `Syntax.cdsn` file containing language definitions;
+   `Syntax.cdsn` file containing a language grammar definition;
  * the generation of a set of packages defining a parser, validator and
    formatter for a `Syntax.cdsn` file.
 

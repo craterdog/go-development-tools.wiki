@@ -169,9 +169,9 @@ changes to be used.  Global functions may be added if desired.
 
 ### Syntax Model Tools
 A [Crater Dog Syntax Notation™](https://github.com/craterdog/go-syntax-notation/wiki)
-file (`*.cdsn`) defines a language grammar.  It can be used to generate a Go
-module that supports the parsing, validating and reformatting of any file that
-is based on the language grammar.
+file (`Syntax.cdsn`) defines a language grammar.  It can be used to generate a
+Go module that supports the parsing, validating and reformatting of any file
+that is based on the language grammar.
 
 #### Format Syntax
 An existing language grammar file can be parsed, validated and reformatted using the
@@ -191,4 +191,36 @@ Done.
 Any errors in the format of the language grammar will be flagged.
 
 #### Generate Packages
+A Crater Dog Syntax Notation™ (`Syntax.cdsn`) file can be used to generate a
+new Go module and its associated `AST` and `grammar` packages using the
+`bin/generate-packages` tool.  The generated module can then be used to parse,
+validate and format any source file that uses that notation.  Here is a quick
+example of its usage:
+```console
+$ bin/generate-packages
+Tool: bin/generate-packages v5.14.5
+  Usage: bin/generate-packages <moduleName> <wikiPath> <directory>
 
+$ module=go-class-model
+
+$ moduleName=github.com/craterdog/${module}/v5
+
+$ wikiPath=https://github.com/craterdog/${module}/wiki
+
+$ directory=./tst/${module}
+
+$ bin/generate-packages ${moduleName} ${wikiPath} ${directory}/v5/
+Tool: bin/generate-packages v5.14.5
+  Parsing ./tst/go-class-model/v5/Syntax.cdsn...
+  Validating the syntax...
+  Generating ./tst/go-class-model/v5/ast/Package.go...
+  Generating ./tst/go-class-model/v5/grammar/Package.go...
+  Generating ./tst/go-class-model/v5/Module.go...
+Done.
+```
+
+*Note: this tool was used to generate both the `go-class-model` and
+`go-syntax-notation` modules.  This can be a bit confusing since the
+`go-development-tools` module depends on both these projects.  It is a "chicken
+and egg" problem that was solved in a similar way to how the Go compiler was
+written using Go.*

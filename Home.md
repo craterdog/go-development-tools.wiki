@@ -16,7 +16,7 @@ It helps with the following types of programming tasks:
 
 ### Getting Started
 To install the development tools do the following:
-```bash
+```console
 $ git clone git@github.com:craterdog/go-development-tools.git
 Cloning into 'go-development-tools'...
 
@@ -104,7 +104,7 @@ defined [here](https://github.com/craterdog/go-class-model/wiki/Coding-Conventio
 #### Format Model
 An existing `Package.go` file can be parsed, validated and reformatted using the
 `bin/format-model` tool.  Here is a quick example of its usage:
-```bash
+```console
 $ bin/format-model
 Tool: bin/format-model v5.14.5
   Usage: bin/format-model <modelFile>
@@ -123,7 +123,7 @@ Any errors in the format of the `Package.go` file will be flagged.
 A valid `Package.go` class model can be used to generate templates for the
 concrete class implementations for the model using the `bin/generate-classes`
 tool.  Here is a quick example of its usage:
-```bash
+```console
 $ bin/generate-classes
 Tool: bin/generate-classes v5.14.5
   Usage: bin/generate-classes <moduleName> <directory> <packageName>
@@ -147,7 +147,7 @@ The `Package.go` files within each package directory can be used to generate a
 `Module.go` file located in the main directory using the bin/generate-module
 tool.  The `Module.go` file *promotes* the package exports from each package to
 the module level.  Here is a quick example of its usage:
-```bash
+```console
 $ bin/generate-module
 Tool: bin/generate-module v5.14.5
   Usage: bin/generate-module <moduleName> <wikiPath> <directory> <package>+

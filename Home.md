@@ -168,8 +168,27 @@ The generated `Module.go` file is fully functional and requires no additional
 changes to be used.  Global functions may be added if desired.
 
 ### Syntax Model Tools
+A [Crater Dog Syntax Notation™](https://github.com/craterdog/go-syntax-notation/wiki)
+file (`*.cdsn`) defines a language grammar.  It can be used to generate a Go
+module that supports the parsing, validating and reformatting of any file that
+is based on the language grammar.
 
 #### Format Syntax
+An existing language grammar file can be parsed, validated and reformatted using the
+`bin/format-syntax` tool.  Here is a quick example of its usage:
+```console
+$ bin/format-syntax
+Tool: bin/format-syntax v5.14.5
+  Usage: bin/format-syntax <syntaxFile>
+
+$ bin/format-syntax tst/go-syntax-notation/v5/Syntax.cdsn
+Tool: bin/format-syntax v5.14.5
+  Parsing tst/go-syntax-notation/v5/Syntax.cdsn...
+  Validating the syntax...
+  Formatting the syntax file...
+Done.
+```
+Any errors in the format of the language grammar will be flagged.
 
 #### Generate Packages
 

@@ -7,7 +7,7 @@ It helps with the following types of programming tasks:
    a class model definition;
  * the generation of a class template file for each class defined in a
    `Package.go` file;
- * the generation of a Go `Module.go` file that *promotes* the exported
+ * the generation of a Go `Module.go` file that _promotes_ the exported
    interfaces for all the packages in the module;
  * the parsing, validation and formatting of a Crater Dog Syntax Notation™
    `Syntax.cdsn` file containing a language grammar definition;
@@ -145,7 +145,7 @@ implementations of as many methods and functions as possible.
 #### Generate Module
 The `Package.go` files within each package directory can be used to generate a
 `Module.go` file located in the main directory using the bin/generate-module
-tool.  The `Module.go` file *promotes* the package exports from each package to
+tool.  The `Module.go` file _promotes_ the package exports from each package to
 the module level.  Here is a quick example of its usage:
 ```console
 $ bin/generate-module

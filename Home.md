@@ -121,10 +121,10 @@ Any errors in the format of the `Package.go` file will be flagged.
 
 #### Generate Classes
 A valid `Package.go` class model can be used to generate templates for the
-concrete class implementations for the model using the `bin/generate-classes`
+concrete class implementations of the model using the `bin/generate-classes`
 tool.
 
-![Class Generation](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Class%20Generation.jpg)
+![Classes Generation](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Classes%20Generation.jpg)
 
 Here is a quick example of its usage:
 ```console

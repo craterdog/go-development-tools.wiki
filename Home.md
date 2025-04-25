@@ -35,30 +35,30 @@ Compiling the following tools:
   format-syntax
   generate-classes
   generate-module
-  generate-packages
+  generate-project
 Done.
 
-Tool: bin/format-syntax v5.14.5
-  Parsing ./tst/go-syntax-notation/v5/Syntax.cdsn...
+Tool: bin/format-syntax v6.3.0
+  Parsing ./tst/go-syntax-notation/v6/Syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 
-Tool: bin/generate-packages v5.14.5
-  Parsing ./tst/go-syntax-notation/v5/Syntax.cdsn...
+Tool: bin/generate-project v6.3.0
+  Parsing ./tst/go-syntax-notation/v6/Syntax.cdsn...
   Validating the syntax...
-  Generating ./tst/go-syntax-notation/v5/ast/Package.go...
-  Generating ./tst/go-syntax-notation/v5/grammar/Package.go...
-  Generating ./tst/go-syntax-notation/v5/Module.go...
+  Generating ./tst/go-syntax-notation/v6/ast/Package.go...
+  Generating ./tst/go-syntax-notation/v6/grammar/Package.go...
+  Generating ./tst/go-syntax-notation/v6/Module.go...
 Done.
 
-Tool: bin/format-syntax v5.14.5
+Tool: bin/format-syntax v6.3.0
   Parsing ./tst/go-class-model/v5/Syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 
-Tool: bin/generate-packages v5.14.5
+Tool: bin/generate-project v6.3.0
   Parsing ./tst/go-class-model/v5/Syntax.cdsn...
   Validating the syntax...
   Generating ./tst/go-class-model/v5/ast/Package.go...
@@ -66,33 +66,33 @@ Tool: bin/generate-packages v5.14.5
   Generating ./tst/go-class-model/v5/Module.go...
 Done.
 
-Tool: bin/format-model v5.14.5
+Tool: bin/format-model v6.3.0
   Parsing the following model file:
     ./tst/go-collection-framework/v5/agent/Package.go
   Validating the model...
   Formatting the model file...
 Done.
 
-Tool: bin/format-model v5.14.5
+Tool: bin/format-model v6.3.0
   Parsing the following model file:
     ./tst/go-collection-framework/v5/collection/Package.go
   Validating the model...
   Formatting the model file...
 Done.
 
-Tool: bin/generate-module v5.14.5
+Tool: bin/generate-module v6.3.0
 Done.
 
-Tool: bin/generate-classes v5.14.5
+Tool: bin/generate-classes v6.3.0
   Validating the Package.go file...
 Done.
 
-Tool: bin/generate-classes v5.14.5
+Tool: bin/generate-classes v6.3.0
   Validating the Package.go file...
 Done.
 
 $ ls bin
-format-model            generate-classes        generate-packages
+format-model            generate-classes        generate-project
 format-syntax           generate-module
 ```
 
@@ -106,11 +106,11 @@ An existing `Package.go` file can be parsed, validated and reformatted using the
 `bin/format-model` tool.  Here is a quick example of its usage:
 ```console
 $ bin/format-model
-Tool: bin/format-model v5.14.5
+Tool: bin/format-model v6.3.0
   Usage: bin/format-model <modelFile>
 
 $ bin/format-model tst/go-collection-framework/v5/collection/Package.go
-Tool: bin/format-model v5.14.5
+Tool: bin/format-model v6.3.0
   Parsing the following model file:
     tst/go-collection-framework/v5/collection/Package.go
   Validating the model...
@@ -122,10 +122,14 @@ Any errors in the format of the `Package.go` file will be flagged.
 #### Generate Classes
 A valid `Package.go` class model can be used to generate templates for the
 concrete class implementations for the model using the `bin/generate-classes`
-tool.  Here is a quick example of its usage:
+tool.
+
+![Generate Classes](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Generate%20Classes.jpg)
+
+Here is a quick example of its usage:
 ```console
 $ bin/generate-classes
-Tool: bin/generate-classes v5.14.5
+Tool: bin/generate-classes v6.3.0
   Usage: bin/generate-classes <moduleName> <directory> <packageName>
 
 $ module=go-collection-framework
@@ -135,7 +139,7 @@ $ directory=./tst/${module}
 $ moduleName=github.com/craterdog/${module}/v5
 
 $ bin/generate-classes ${moduleName} ${directory}/v5/ collection
-Tool: bin/generate-classes v5.14.5
+Tool: bin/generate-classes v6.3.0
   Validating the Package.go file...
 Done.
 ```
@@ -149,7 +153,7 @@ tool.  The `Module.go` file _promotes_ the package exports from each package to
 the module level.  Here is a quick example of its usage:
 ```console
 $ bin/generate-module
-Tool: bin/generate-module v5.14.5
+Tool: bin/generate-module v6.3.0
   Usage: bin/generate-module <moduleName> <wikiPath> <directory> <package>+
 
 $ module=go-collection-framework
@@ -161,7 +165,7 @@ $ wikiPath=https://github.com/craterdog/${module}/wiki
 $ directory=./tst/${module}
 
 $ bin/generate-module ${moduleName} ${wikiPath} ${directory}/v5/ agent collection
-Tool: bin/generate-module v5.14.5
+Tool: bin/generate-module v6.3.0
 Done.
 ```
 The generated `Module.go` file is fully functional and requires no additional
@@ -178,28 +182,28 @@ An existing language grammar file can be parsed, validated and reformatted using
 `bin/format-syntax` tool.  Here is a quick example of its usage:
 ```console
 $ bin/format-syntax
-Tool: bin/format-syntax v5.14.5
+Tool: bin/format-syntax v6.3.0
   Usage: bin/format-syntax <syntaxFile>
 
-$ bin/format-syntax tst/go-syntax-notation/v5/Syntax.cdsn
-Tool: bin/format-syntax v5.14.5
-  Parsing tst/go-syntax-notation/v5/Syntax.cdsn...
+$ bin/format-syntax tst/go-syntax-notation/v6/Syntax.cdsn
+Tool: bin/format-syntax v6.3.0
+  Parsing tst/go-syntax-notation/v6/Syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 ```
 Any errors in the format of the language grammar will be flagged.
 
-#### Generate Packages
+#### Generate Project
 A Crater Dog Syntax Notation™ (`Syntax.cdsn`) file can be used to generate a
-new Go module and its associated `AST` and `grammar` packages using the
-`bin/generate-packages` tool.  The generated module can then be used to parse,
-validate and format any source file that uses that notation.  Here is a quick
-example of its usage:
+new Go project `module` and its associated `AST` and `grammar` packages using
+the `bin/generate-project` tool.  The generated module can then be used to
+parse, validate and format any source file that uses that notation.  Here is a
+quick example of its usage:
 ```console
-$ bin/generate-packages
-Tool: bin/generate-packages v5.14.5
-  Usage: bin/generate-packages <moduleName> <wikiPath> <directory>
+$ bin/generate-project
+Tool: bin/generate-project v6.3.0
+  Usage: bin/generate-project <moduleName> <wikiPath> <directory>
 
 $ module=go-class-model
 
@@ -209,8 +213,8 @@ $ wikiPath=https://github.com/craterdog/${module}/wiki
 
 $ directory=./tst/${module}
 
-$ bin/generate-packages ${moduleName} ${wikiPath} ${directory}/v5/
-Tool: bin/generate-packages v5.14.5
+$ bin/generate-project ${moduleName} ${wikiPath} ${directory}/v5/
+Tool: bin/generate-project v6.3.0
   Parsing ./tst/go-class-model/v5/Syntax.cdsn...
   Validating the syntax...
   Generating ./tst/go-class-model/v5/ast/Package.go...
@@ -219,8 +223,8 @@ Tool: bin/generate-packages v5.14.5
 Done.
 ```
 
-*Note: this tool was used to generate both the `go-class-model` and
+⚠️  Note: this tool was used to generate both the `go-class-model` and
 `go-syntax-notation` modules.  This can be a bit confusing since the
 `go-development-tools` module depends on both these projects.  It is a "chicken
 and egg" problem that was solved in a similar way to how the Go compiler was
-written using Go.*
+written using Go.

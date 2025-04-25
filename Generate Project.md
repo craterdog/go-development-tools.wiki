@@ -8,7 +8,11 @@ the `bin/generate-project` tool.
 ![Project Generation](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Project%20Generation.jpg)
 
 The generated module can then be used to parse, validate and reformat any source
-file that uses that notation.  ⚠️  Note that the validator and formatter classes
+file that uses that notation.
+
+![Source Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Source%20Reformatting.jpg)
+
+⚠️  Note that the validator and formatter classes
 will require customizations to handle any semantic and formatting requirements
 that are specific to the notation.
 

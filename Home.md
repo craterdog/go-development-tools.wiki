@@ -96,10 +96,21 @@ Done.
 
 Tool: bin/generate-classes v6.3.0
   Validating the Package.go file...
+  Generating the following classes...
+    agent/collator.go
+    agent/iterator.go
+    agent/sorter.go
 Done.
 
 Tool: bin/generate-classes v6.3.0
   Validating the Package.go file...
+  Generating the following classes...
+    collection/association.go
+    collection/catalog.go
+    collection/list.go
+    collection/queue.go
+    collection/set.go
+    collection/stack.go
 Done.
 
 Tool: bin/generate-module v6.3.0

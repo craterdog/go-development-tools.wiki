@@ -7,15 +7,6 @@ the `bin/generate-project` tool.
 
 ![Project Generation](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Project%20Generation.jpg)
 
-The generated module can then be used to parse, validate and reformat any source
-file written in that language.
-
-![Source Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Source%20Reformatting.jpg)
-
-⚠️  Note that the validator and formatter classes
-will require customizations to handle any semantic and formatting requirements
-that are specific to the language.
-
 ### Usage
 Here is a quick example of its usage:
 ```console
@@ -40,3 +31,13 @@ Done.
 $ gofmt -w tst  # Run go fmt on the generated test files.
 ```
 ⚠️  Any errors in the format of the `Syntax.cdsn` file will be flagged.
+
+The generated module can then be used to parse, validate and reformat any source
+file written in that language.
+
+![Source Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Source%20Reformatting.jpg)
+
+⚠️  Note that the validator and formatter classes will require customizations to
+handle any semantic and formatting requirements that are specific to the
+language.
+

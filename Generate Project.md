@@ -3,10 +3,14 @@
 ### Overview
 A Crater Dog Syntax Notation™ file (`Syntax.cdsn`) can be used to generate a
 new Go project `module` and its associated `AST` and `grammar` packages using
-the `bin/generate-project` tool.  The generated module can then be used to
-parse, validate and format any source file that uses that notation.
+the `bin/generate-project` tool.
 
 ![Project Generation](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Project%20Generation.jpg)
+
+The generated module can then be used to parse, validate and reformat any source
+file that uses that notation.  ⚠️  Note that the validator and formatter classes
+will require customizations to handle any semantic and formatting requirements
+that are specific to the notation.
 
 ### Usage
 Here is a quick example of its usage:

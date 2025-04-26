@@ -5,7 +5,7 @@ A Crater Dog Syntax Notation™ file (`Syntax.cdsn`) can be used to generate a
 new Go project `module` and its associated `AST` and `grammar` packages using
 the `bin/generate-project` tool.
 
-![Project Generation](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Project%20Generation.jpg)
+![Project Generation](https://raw.githubusercontent.com/wiki/craterdog/go-code-generation/docs/images/Project%20Generation.jpg)
 
 ### Usage
 Here is a quick example of its usage:

@@ -5,7 +5,7 @@ The `Package.go` files within each package directory for a module can be used to
 generate a `Module.go` file—located in the main directory of the module—using
 the bin/generate-module tool.
 
-![Module Generation](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Module%20Generation.jpg)
+![Module Generation](https://raw.githubusercontent.com/wiki/craterdog/go-code-generation/docs/images/Module%20Generation.jpg)
 
 The generated `Module.go` file _promotes_ the package exports from each package
 to the module level.

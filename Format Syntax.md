@@ -4,7 +4,7 @@
 An existing syntax notation file can be parsed, validated and reformatted using
 the `bin/format-syntax` tool.
 
-![Syntax Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/Syntax%20Reformatting.jpg)
+![Syntax Formatting](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Syntax%20Formatting.jpg)
 
 Here is a quick example of its usage:
 ```console

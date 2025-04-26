@@ -2,8 +2,7 @@
 
 ### Overview
 This `github` project provides command-line tools for Go development projects
-that want to follow the
-[Crater Dog Coding Conventions](https://github.com/craterdog/go-class-model/wiki/Coding-Conventions).
+that want to follow the [Crater Dog Coding Conventions](Coding-Conventions).
 It helps with the following types of programming tasks:
  * The parsing, validation and reformatting of a Go `Package.go` file containing
    a class model definition;

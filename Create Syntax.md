@@ -19,3 +19,5 @@ Tool: bin/create-syntax v6.7.0
   Generating ./tst/go-example-project/v2/Syntax.cdsn...
 Done.
 ```
+
+Click [here](https://github.com/craterdog/go-development-tools/blob/main/tst/go-example-project/v2/Syntax.cdsn) to see an example `Syntax.cdsn` syntax model file.

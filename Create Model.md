@@ -23,4 +23,5 @@ Tool: bin/create-model v6.7.0
 Done.
 ```
 
-Click [here](https://github.com/craterdog/go-development-tools/blob/main/tst/go-example-project/v2/example/Package.go) to see an example `Package.go` class model file.
+Click [here](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/Package.go)
+to see an example `Package.go` class model file.

@@ -3,23 +3,39 @@
 ### Overview
 This `github` project provides command-line tools for Go development projects
 that want to follow the [Crater Dog Coding Conventions](Coding-Conventions).
-It helps with the following types of programming tasks:
- * The parsing, validation and reformatting of a Go `Package.go` file containing
-   a class model definition;
- * The generation of a class template file for each class defined in a
-   `Package.go` file;
- * The generation of a Go `Module.go` file that _promotes_ the exported
-   interfaces for all the packages in the module;
- * The parsing, validation and reformatting of a Crater Dog Syntax Notation™
-   `Syntax.cdsn` file containing a language syntax specification;
- * And the generation of a set of packages defining a parser, validator and
-   formatter for a specific `Syntax.cdsn` file.
+It helps with the following types of Go programming tasks:
+1. The creation of a Go `Package.go` file containing an example class model
+   definition.  This file should then be modified to contain the abstract type
+   definitions for the desired class model using the example type definitions
+   as a guideline.
+1. The parsing, validation and reformatting of the updated Go `Package.go` file.
+   The file will be reformatted in a canonical way and any errors in the class
+   model syntax flagged.
+1. The generation of a concrete class implementation file for each abstract
+   class defined in the `Package.go` file.  The implementation files can then
+   be updated to include the actual implementation of each method.
+1. The generation of a Go `Module.go` file that _promotes_ the exported
+   interfaces for all the packages contained in the module.  Global functions
+   may be added to the `Module.go` file that make using the classes simpler.
+
+In addition, this project provides support for the following language syntax
+model related tasks:
+1. The creation of a Crater Dog Syntax Notation™ `Syntax.cdsn` file containing
+   an example syntax model definition.  This file should then be modified to
+   contain the actual rule and regular expression definitions for the desired
+   language syntax model using the example definitions as a guideline.
+1. The parsing, validation and reformatting of the updated `Syntax.cdsn` file.
+   The file will be reformatted in a canonical way and any errors in the syntax
+   model flagged.
+1. The generation of a set of a Go project defining an abstract syntax tree
+   (AST), parser, validator and formatter for a files containing source code
+   that conforms to the language syntax model defined in the `Syntax.cdsn` file.
 
 ⚠️  Note: these tools were used to generate both the `go-class-model` and
 `go-syntax-notation` modules.  This can be a bit confusing since the
-`go-development-tools` module depends on both these projects.  It is a "chicken
-and egg" problem that was solved in a similar way to how the Go compiler was
-written using Go.
+`go-development-tools` module (this module) depends on both these projects.  It
+is the classic "chicken and egg" problem, and was solved in a similar way to how
+the Go compiler was written and compiled using Go.
 
 ### Getting Started
 To install the development tools do the following:

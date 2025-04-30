@@ -30,28 +30,30 @@ Cloning into 'go-development-tools'...
 $ cd go-development-tools
 
 $ ls
-LICENSE        etc             go.sum          tst
-README.md      go.mod          src
+etc      go.sum    README.md   tst
+go.mod   LICENSE   src
 
 $ etc/test.sh
 Removing the old binaries...
 Done.
 
 Compiling the following tools:
-  format-model
+  create-syntax
   format-syntax
+  create-model
+  format-model
   generate-classes
   generate-module
   generate-project
 Done.
 
-Tool: bin/format-syntax v6.3.0
+Tool: bin/format-syntax v6.7.0
   Parsing ./tst/go-syntax-notation/v6/Syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 
-Tool: bin/generate-project v6.3.0
+Tool: bin/generate-project v6.7.0
   Parsing ./tst/go-syntax-notation/v6/Syntax.cdsn...
   Validating the syntax...
   Generating ./tst/go-syntax-notation/v6/ast/Package.go...
@@ -59,16 +61,16 @@ Tool: bin/generate-project v6.3.0
   Generating ./tst/go-syntax-notation/v6/Module.go...
 Done.
 
-Tool: bin/generate-module v6.3.0
+Tool: bin/generate-module v6.7.0
 Done.
 
-Tool: bin/format-syntax v6.3.0
+Tool: bin/format-syntax v6.7.0
   Parsing ./tst/go-class-model/v5/Syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 
-Tool: bin/generate-project v6.3.0
+Tool: bin/generate-project v6.7.0
   Parsing ./tst/go-class-model/v5/Syntax.cdsn...
   Validating the syntax...
   Generating ./tst/go-class-model/v5/ast/Package.go...
@@ -76,24 +78,24 @@ Tool: bin/generate-project v6.3.0
   Generating ./tst/go-class-model/v5/Module.go...
 Done.
 
-Tool: bin/generate-module v6.3.0
+Tool: bin/generate-module v6.7.0
 Done.
 
-Tool: bin/format-model v6.3.0
+Tool: bin/format-model v6.7.0
   Parsing the following model file:
     ./tst/go-collection-framework/v5/agent/Package.go
   Validating the model...
   Formatting the model file...
 Done.
 
-Tool: bin/format-model v6.3.0
+Tool: bin/format-model v6.7.0
   Parsing the following model file:
     ./tst/go-collection-framework/v5/collection/Package.go
   Validating the model...
   Formatting the model file...
 Done.
 
-Tool: bin/generate-classes v6.3.0
+Tool: bin/generate-classes v6.7.0
   Validating the Package.go file...
   Generating the following classes...
     agent/collator.go
@@ -101,7 +103,7 @@ Tool: bin/generate-classes v6.3.0
     agent/sorter.go
 Done.
 
-Tool: bin/generate-classes v6.3.0
+Tool: bin/generate-classes v6.7.0
   Validating the Package.go file...
   Generating the following classes...
     collection/association.go
@@ -112,6 +114,31 @@ Tool: bin/generate-classes v6.3.0
     collection/stack.go
 Done.
 
-Tool: bin/generate-module v6.3.0
+Tool: bin/generate-module v6.7.0
+  Analyzing the following packages...
+    ast/Package.go
+    grammar/Package.go
+  Generating the Module.go file...
+Done.
+
+Tool: bin/create-syntax v6.7.0
+  Generating ./tst/go-example-project/v2//Syntax.cdsn...
+Done.
+
+Tool: bin/format-syntax v6.7.0
+  Parsing ./tst/go-example-project/v2/Syntax.cdsn...
+  Validating the syntax...
+  Formatting the syntax file...
+Done.
+
+Tool: bin/create-model v6.7.0
+  Generating ./tst/go-example-project/v2/example/Package.go...
+Done.
+
+Tool: bin/format-model v6.7.0
+  Parsing the following model file:
+    ./tst/go-example-project/v2/example/Package.go
+  Validating the model...
+  Formatting the model file...
 Done.
 ```

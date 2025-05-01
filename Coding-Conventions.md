@@ -57,7 +57,7 @@ import (
 This document defines the coding conventions and idioms that are used in all
 _Crater Dog Technologies™_ (aka "craterdog") `github` projects.  It also
 describes how to use a code generation tool to generate the concrete class
-implementations for each abstract class declared in a `Package.go` file for the
+implementations for each abstract class declared in a `package_spec.go` file for the
 Go package providing the classes.
 
 ⚠️  This alert symbol is used throughout the document to highlight novel concepts
@@ -239,20 +239,20 @@ With a class-based approach, each _class_ represents a type of object, and
 _instances_ of the class are all objects of that type.  A _method_ is a
 function that operates on _either_ a class, or a single instance of a class.
 Both classes and instances of classes are accessed by reference through abstract
-interfaces.  These interfaces are declared in a `Package.go` file located in
+interfaces.  These interfaces are declared in a `package_spec.go` file located in
 the package directory for the classes and are exported by that package.
 
 A Go module consists of a set of packages each with its own directory.  We add a
-`Module.go` file to the root directory which "promotes" the package-level
+`module_spec.go` file to the root directory which "promotes" the package-level
 exports to the module-level.
 
 ⚠️  The higher-level concepts for our class-based approach are organized within
 a typical Go module as follows:
- * `/Module.go`
+ * `/module_spec.go`
    * type aliases
    * class constructors
    * global functions
- * `/<package>/Package.go`
+ * `/<package>/package_spec.go`
    * type declarations
    * functional<sup>*</sup> declarations
    * class declarations
@@ -268,17 +268,17 @@ a typical Go module as follows:
 Here is what the directory structure might look like for a typical Go module
 using this approach:
 ```
-├── Module.go
+├── module_spec.go
 ├── Module_test.go
 ├── agent
-│   ├── Package.go
+│   ├── package_spec.go
 │   ├── Package_test.go
 │   ├── collator.go
 │   ├── inspector.go
 │   ├── iterator.go
 │   └── sorter.go
 ├── collection
-│   ├── Package.go
+│   ├── package_spec.go
 │   ├── Package_test.go
 │   ├── array.go
 │   ├── association.go
@@ -291,11 +291,11 @@ using this approach:
 ├── go.mod
 └── go.sum
 ```
-There is a `Module.go` file—and its associated unit test file—at the root of
+There is a `module_spec.go` file—and its associated unit test file—at the root of
 the Go module directory structure, followed by a separate subdirectory for each
 package contained in the module.
 
-Within each package directory there is a `Package.go` class model file—and its
+Within each package directory there is a `package_spec.go` class model file—and its
 associated unit test file—followed by a `<class>.go` file for each concrete
 class defined in the package.
 
@@ -308,19 +308,19 @@ the development process—in compliance with our class-based model coding
 standards.  The high-level process is as follows:
 1. Generate a new empty Go module with initial version `v2` and a specified
    list of package names.
-1. Edit the `Package.go` file in each package directory to add in the
+1. Edit the `package_spec.go` file in each package directory to add in the
    following:
    * type declarations
    * functional declarations
    * class declarations
    * instance declarations
    * aspect declaration
-1. Generate the `Module.go` file in the `v2/` directory based on the
-   `Package.go` files in the subdirectories.
+1. Generate the `module_spec.go` file in the `v2/` directory based on the
+   `package_spec.go` files in the subdirectories.
 1. Add a description of the module—and any global functions that use the
-   declarations in the packages—to the newly generated `Module.go` file.
+   declarations in the packages—to the newly generated `module_spec.go` file.
 1. Generate templates for the concrete class files within each package directory
-   based on the corresponding `Package.go` file.
+   based on the corresponding `package_spec.go` file.
 1. Add in any class constant and instance attribute initializations required,
    and the method implementations needed to implement the public methods
    exported by each class.
@@ -337,17 +337,17 @@ in a source code repository like https://github.com/craterdog/go-class-model.
 
 In fact, the above link refers to the source code repository for the Go class
 model project itself.  We will use code from the
-[/Module.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/Module.go)
+[/module_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/module_spec.go)
 file for this repository as examples while discussing how Go modules fit into
 our Go class model approach.
 
 The Go class model project contains the two packages that are referenced by the
-`Module.go` file:
- * [/ast/Package.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/ast/Package.go) declares the structural classes representing the _abstract syntax tree_ (AST) for class models defined in a `Package.go` file.
- * [/grammar/Package.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/grammar/Package.go) declares the agent classes allowing class models defined in a `Package.go` file to be parsed, validated and reformatted in a canonical way.
+`module_spec.go` file:
+ * [/ast/package_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/ast/package_spec.go) declares the structural classes representing the _abstract syntax tree_ (AST) for class models defined in a `package_spec.go` file.
+ * [/grammar/package_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/grammar/package_spec.go) declares the agent classes allowing class models defined in a `package_spec.go` file to be parsed, validated and reformatted in a canonical way.
 
-Each `Package.go` file declares the classes that are exported by that package
-and may help add context for you when viewing the examples from the `Module.go`
+Each `package_spec.go` file declares the classes that are exported by that package
+and may help add context for you when viewing the examples from the `module_spec.go`
 file.
 
 ### Module Names
@@ -414,7 +414,7 @@ being worked on—and the previous version—which has been _deprecated_ and is 
 
 ### Module API
 As stated above, we capture the _application programming interface_ (API) for a 
-Go module in the `Module.go` file residing at the top level of a version
+Go module in the `module_spec.go` file residing at the top level of a version
 directory within the Go module structure.  Extending our example project
 structure above we might see:
 ```
@@ -422,18 +422,18 @@ go-example-module/
 	LICENSE
 	README.md
 	v4/
-		Module.go
+		module_spec.go
 		Module_test.go
 		...
 	v5/
-		Module.go
+		module_spec.go
 		Module_test.go
 		...
 ```
-The `Module.go` file contains the promoted type declarations from the contained
+The `module_spec.go` file contains the promoted type declarations from the contained
 packages, class constructor functions for the classes declared in those
 packages, and any additional global functions that use the class declarations.
-Here is a simple example of the structure of a `Module.go` file:
+Here is a simple example of the structure of a `module_spec.go` file:
 ```go
 /*
 ................................................................................
@@ -449,7 +449,7 @@ Here is a simple example of the structure of a `Module.go` file:
 
 /*
 ┌────────────────────────────────── WARNING ───────────────────────────────────┐
-│              This "Module.go" file was automatically generated.              │
+│            This "module_spec.go" file was automatically generated.           │
 │      Updates to any part of this file—other than the Module Description      │
 │             and the Global Functions sections may be overwritten.            │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -479,7 +479,7 @@ import (
 // GLOBAL FUNCTIONS
 ...
 ```
-Notice that the `Module.go` file actually declares a top-level package called
+Notice that the `module_spec.go` file actually declares a top-level package called
 `module` that contains the exported module-level declarations.
 
 ### Package Promotions
@@ -503,9 +503,9 @@ The next few sections describe how package promotion works.
 
 #### Type Aliases
 All (non-generic) type declarations from each of the packages contained in a
-module can be aliased by the `Module.go` file so that they are exported at the
+module can be aliased by the `module_spec.go` file so that they are exported at the
 module-level.  Here is an example of some type aliases promoted in our example
-`Module.go` file:
+`module_spec.go` file:
 ```go
 // TYPE ALIASES
 
@@ -550,11 +550,11 @@ types as true _name_ aliasing.  The Go development team has
 Go 1.24 (around February 2025).  Until then, type promotion will not work with
 generic types and interfaces.  Once Go 1.24 is available (and working correctly)
 the code generation capabilities will be updated to include generic type aliases
-in the `Module.go` file.
+in the `module_spec.go` file.
 
 Also, type aliasing is only recommended by the Go development team
 when migrating code in a graceful manner and not as a general practice.
-However, declaring type aliases in our `Module.go` file—that can be used
+However, declaring type aliases in our `module_spec.go` file—that can be used
 anywhere in our code where the aliased type can be used—is exactly what we want
 when we are "promoting" a package-level type to a module-level type.
 
@@ -565,7 +565,7 @@ multiple constructor methods—each of which takes a different list of arguments
 
 ⚠️  We can make the concrete classes easier to instantiate by defining a
 module-level constructor function—for each concrete class constructor—in the
-`Module.go` file.  Each constructor function delegates the construction process
+`module_spec.go` file.  Each constructor function delegates the construction process
 to the actual concrete class constructor defined in a package.
 
 Here is a simple example of a class constructor function using the type aliases
@@ -612,9 +612,9 @@ conflict with Go keywords.  The code generation capabilities handle this case
 for you automatically.
 
 #### Global Functions
-A `Module.go` file may also define some global functions that "up-level" some of
+A `module_spec.go` file may also define some global functions that "up-level" some of
 the functionality implemented in the packages.  Here are a couple examples from
-our example `Module.go` file:
+our example `module_spec.go` file:
 ```go
 // GLOBAL FUNCTIONS
 
@@ -703,7 +703,7 @@ that no private variables or functions are accidentally exported—since this ca
 cause possible security and threading issues.
 
 ⚠️  To make the exports easier to track, we create within each package directory
-a file named `Package.go` that documents the purpose of the package and declares
+a file named `package_spec.go` that documents the purpose of the package and declares
 its _application programming interface_ (API).  For example:
 ```go
 /*
@@ -720,7 +720,7 @@ its _application programming interface_ (API).  For example:
 
 /*
 ┌────────────────────────────────── WARNING ───────────────────────────────────┐
-│              This "Package.go" file was automatically generated.             │
+│           This "package_spec.go" file was automatically generated.           │
 │                     Any updates to it may be overwritten.                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 
@@ -768,13 +768,13 @@ import (
 // ASPECT DECLARATIONS
 ...
 ```
-Within each major section (...) of the `Package.go` file the type and interface
+Within each major section (...) of the `package_spec.go` file the type and interface
 declarations should be alphabetized to make them easier to find.  We will cover
 each of the major sections—in great detail—in subsequent sections of this
 document.
 
-Since the `Package.go` file declares the API for the package, when something
-changes in a `Package.go` file for one or more of the packages in a module—the
+Since the `package_spec.go` file declares the API for the package, when something
+changes in a `package_spec.go` file for one or more of the packages in a module—the
 version number of the _module_ should be updated as follows:
  * _Major Version_ - When any of the existing exported declarations change or
    are removed, the major version should be incremented
@@ -783,7 +783,7 @@ version number of the _module_ should be updated as follows:
  * _Minor Version_ - When any new declarations are added to a package, the
    minor version should be incremented (e.g. `v2.3.4` -> `v2.4.0`) to show that
    there is _new_ functionality in the module.
- * _Micro Version_ - When no changes were made to the `Package.go` file—only
+ * _Micro Version_ - When no changes were made to the `package_spec.go` file—only
    to the class implementations to fix bugs or make them more efficient—the
    micro version should be incremented (e.g. `v2.3.4` -> `v2.3.5`).
 
@@ -791,7 +791,7 @@ version number of the _module_ should be updated as follows:
 The rest of this document describes packages and classes in greater detail.
 We illustrate these concepts by showing code from an example package which
 consists of the following files:
- * [Package.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/Package.go) - The class model for the example package.
+ * [package_spec.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/package_spec.go) - The class model for the example package.
  * [angle.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/angle.go) - A concrete class that constrains the intrinsic Go `float64`
    data type.
  * [array.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/array.go) - A generic concrete class that constrains the intrinsic Go
@@ -901,7 +901,7 @@ declaration.  Note that each time we use this type in another type declaration
 we must _bind_ an actual type to the generic type `V`.
 
 ### Interface Types
-In addition to the _basic_ types declared in the `Package.go` file, we can also
+In addition to the _basic_ types declared in the `package_spec.go` file, we can also
 abstract out a package's class-based design into a set of class, instance and
 aspect _interface_ declarations.  We are then free to the develop concrete
 classes that implement these interfaces.
@@ -1227,7 +1227,7 @@ can make calls on that instance interface as follows:
 	// normalized: 4.712389, degrees: -90.000000, radians: -1.570796, x: 0.000000, y: -1.000000
 ```
 This example takes advantage of a `Units` enumerated type declared in the
-`Package.go` file.
+`package_spec.go` file.
 
 Here is a slightly more complex example aspect interface from our
 `Catalog[V]` instance interface example:
@@ -1285,7 +1285,7 @@ from the outside.  Now it is time to look at implementing these classes.  The
 class model—declared in the package interfaces—is implemented by concrete
 classes.  A concrete class defines the full implementation of each function,
 structure, and method on a structure that is required to fulfill the class and
-instance interfaces declared for the class in the `Package.go` file.
+instance interfaces declared for the class in the `package_spec.go` file.
 
 ### Class Names
 Classes represent well defined "things", so classes are named using _noun_
@@ -1301,7 +1301,7 @@ modules, however.
 
 ### Class API
 Each concrete class file implements all the methods found it the class and
-instance interfaces associated with the class in the `Package.go` file.  The
+instance interfaces associated with the class in the `package_spec.go` file.  The
 following shows the format for a typical concrete class file:
 ```go
 /*
@@ -1367,7 +1367,7 @@ import (
 
 ```
 ⚠️  Notice that there is _minimal_ documentation in a concrete class file.  All
-public documentation should already have been defined in the `Package.go` file
+public documentation should already have been defined in the `package_spec.go` file
 for the class.  The only additional documentation needed in a class file—besides
 the legal notice—is any information about the implementation of a specific
 method or structure that the developer needs to know about or keep in mind when

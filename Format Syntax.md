@@ -12,11 +12,11 @@ $ bin/format-syntax
 Tool: bin/format-syntax v6.3.0
   Usage: bin/format-syntax <syntaxFile>
 
-$ bin/format-syntax tst/go-syntax-notation/v6/Syntax.cdsn
+$ bin/format-syntax tst/go-syntax-notation/v6/syntax.cdsn
 Tool: bin/format-syntax v6.3.0
-  Parsing tst/go-syntax-notation/v6/Syntax.cdsn...
+  Parsing tst/go-syntax-notation/v6/syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 ```
-⚠️  Any errors in the format of the `Syntax.cdsn` file will be flagged.
+⚠️  Any errors in the format of the `syntax.cdsn` file will be flagged.

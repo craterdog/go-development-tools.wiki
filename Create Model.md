@@ -1,7 +1,7 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
-A new example `Package.go` class model file can be created using the
+A new example `package_spec.go` class model file can be created using the
 `create-model` command.
 
 ### Usage
@@ -19,9 +19,9 @@ $ directory=./tst/${module}
 
 $ bin/create-model ${moduleName} ${wikiPath} ${packageName} ${directory}
 Tool: bin/create-model v6.7.0
-  Generating ./tst/go-example-project/v2/example/Package.go...
+  Generating ./tst/go-example-project/v2/example/package_spec.go...
 Done.
 ```
 
-Click [here](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/Package.go)
-to see an example `Package.go` class model file.
+Click [here](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/package_spec.go)
+to see an example `package_spec.go` class model file.

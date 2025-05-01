@@ -1,13 +1,13 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
-The `Package.go` files within each package directory for a module can be used to
-generate a `Module.go` file—located in the main directory of the module—using
+The `package_spec.go` files within each package directory for a module can be used to
+generate a `module_spec.go` file—located in the main directory of the module—using
 the bin/generate-module tool.
 
 ![Module Generation](https://raw.githubusercontent.com/wiki/craterdog/go-code-generation/docs/images/Module%20Generation.jpg)
 
-The generated `Module.go` file _promotes_ the package exports from each package
+The generated `module_spec.go` file _promotes_ the package exports from each package
 to the module level.
 
 ### Usage
@@ -29,6 +29,6 @@ Done.
 
 $ gofmt -w tst  # Run go fmt on the generated test files.
 ```
-The generated `Module.go` file is fully functional and requires no additional
+The generated `module_spec.go` file is fully functional and requires no additional
 changes to be used.  However, global functions may be added if desired.
 

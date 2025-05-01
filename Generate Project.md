@@ -1,7 +1,7 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
-A Crater Dog Syntax Notation™ file (`Syntax.cdsn`) can be used to generate a
+A Crater Dog Syntax Notation™ file (`syntax.cdsn`) can be used to generate a
 new Go project `module` and its associated `AST` and `grammar` packages using
 the `bin/generate-project` tool.
 
@@ -21,16 +21,16 @@ $ directory=./tst/${module}
 
 $ bin/generate-project ${moduleName} ${wikiPath} ${directory}/v5/
 Tool: bin/generate-project v6.3.0
-  Parsing ./tst/go-class-model/v5/Syntax.cdsn...
+  Parsing ./tst/go-class-model/v5/syntax.cdsn...
   Validating the syntax...
-  Generating ./tst/go-class-model/v5/ast/Package.go...
-  Generating ./tst/go-class-model/v5/grammar/Package.go...
-  Generating ./tst/go-class-model/v5/Module.go...
+  Generating ./tst/go-class-model/v5/ast/package_spec.go...
+  Generating ./tst/go-class-model/v5/grammar/package_spec.go...
+  Generating ./tst/go-class-model/v5/module_spec.go...
 Done.
 
 $ gofmt -w tst  # Run go fmt on the generated test files.
 ```
-⚠️  Any errors in the format of the `Syntax.cdsn` file will be flagged.
+⚠️  Any errors in the format of the `syntax.cdsn` file will be flagged.
 
 The generated module can then be used to parse, validate and reformat any source
 file written in that language.

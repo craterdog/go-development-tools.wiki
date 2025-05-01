@@ -1,7 +1,7 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
-A new example `Syntax.cdsn` syntax model file can be created using the
+A new example `syntax.cdsn` syntax model file can be created using the
 `create-syntax` command.
 
 ### Usage
@@ -16,9 +16,9 @@ $ directory=./tst/${module}
 
 $ bin/create-syntax ${directory}
 Tool: bin/create-syntax v6.7.0
-  Generating ./tst/go-example-project/v2/Syntax.cdsn...
+  Generating ./tst/go-example-project/v2/syntax.cdsn...
 Done.
 ```
 
-Click [here](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/Syntax.cdsn)
-to see an example `Syntax.cdsn` syntax model file.
+Click [here](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/syntax.cdsn)
+to see an example `syntax.cdsn` syntax model file.

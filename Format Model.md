@@ -1,7 +1,7 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
-An existing `Package.go` class model file can be parsed, validated and
+An existing `package_spec.go` class model file can be parsed, validated and
 reformatted using the `bin/format-model` tool.
 
 ![Model Formatting](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/docs/images/Model%20Formatting.jpg)
@@ -13,12 +13,12 @@ $ bin/format-model
 Tool: bin/format-model v6.3.0
   Usage: bin/format-model <modelFile>
 
-$ bin/format-model tst/go-collection-framework/v5/collection/Package.go
+$ bin/format-model tst/go-collection-framework/v5/collection/package_spec.go
 Tool: bin/format-model v6.3.0
   Parsing the following model file:
-    tst/go-collection-framework/v5/collection/Package.go
+    tst/go-collection-framework/v5/collection/package_spec.go
   Validating the model...
   Formatting the model file...
 Done.
 ```
-⚠️  Any errors in the format of the `Package.go` file will be flagged.
+⚠️  Any errors in the format of the `package_spec.go` file will be flagged.

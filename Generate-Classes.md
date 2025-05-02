@@ -11,7 +11,7 @@ model using the `bin/generate-classes` tool.
 Here is a quick example of its usage:
 ```console
 $ bin/generate-classes
-Tool: bin/generate-classes v7.0.1
+Tool: bin/generate-classes v7.1.0
   Usage: bin/generate-classes <moduleName> <directory> <packageName>
 
 $ module=go-collection-framework
@@ -19,7 +19,7 @@ $ directory=./tst/${module}
 $ moduleName=github.com/craterdog/${module}/v7
 
 $ bin/generate-classes ${moduleName} ${directory}/v7/ collection
-Tool: bin/generate-classes v7.0.1
+Tool: bin/generate-classes v7.1.0
   Validating the package_api.go file...
   Generating the following classes...
     collection/Association.go

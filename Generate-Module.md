@@ -15,7 +15,7 @@ Here is a quick example of its usage:
 
 ```console
 $ bin/generate-module
-Tool: bin/generate-module v7.0.1
+Tool: bin/generate-module v7.1.0
   Usage: bin/generate-module <moduleName> <wikiPath> <directory> <package>+
 
 $ module=go-collection-framework
@@ -24,7 +24,7 @@ $ wikiPath=https://github.com/craterdog/${module}/wiki
 $ directory=./tst/${module}
 
 $ bin/generate-module ${moduleName} ${wikiPath} ${directory}/v7/ agent collection
-Tool: bin/generate-module v7.0.1
+Tool: bin/generate-module v7.1.0
   Analyzing the following packages...
     agent/package_api.go
     collection/package_api.go

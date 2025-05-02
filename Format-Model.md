@@ -10,11 +10,11 @@ reformatted using the `bin/format-model` tool.
 Here is a quick example of its usage:
 ```console
 $ bin/format-model
-Tool: bin/format-model v7.0.1
+Tool: bin/format-model v7.1.0
   Usage: bin/format-model <modelFile>
 
 $ bin/format-model tst/go-collection-framework/v7/collection/package_api.go
-Tool: bin/format-model v7.0.1
+Tool: bin/format-model v7.1.0
   Parsing the following model file:
     ./tst/go-collection-framework/v7/collection/package_api.go
   Validating the model...

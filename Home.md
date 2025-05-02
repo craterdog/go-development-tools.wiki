@@ -63,13 +63,13 @@ Compiling the following tools:
   generate-project
 Done.
 
-Tool: bin/format-syntax v7.0.1
+Tool: bin/format-syntax v7.1.0
   Parsing ./tst/go-syntax-notation/v7/syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 
-Tool: bin/generate-project v7.0.1
+Tool: bin/generate-project v7.1.0
   Parsing ./tst/go-syntax-notation/v7/syntax.cdsn...
   Validating the syntax...
   Generating ./tst/go-syntax-notation/v7/ast/package_api.go...
@@ -77,16 +77,16 @@ Tool: bin/generate-project v7.0.1
   Generating ./tst/go-syntax-notation/v7/module_api.go...
 Done.
 
-Tool: bin/generate-module v7.0.1
+Tool: bin/generate-module v7.1.0
 Done.
 
-Tool: bin/format-syntax v7.0.1
+Tool: bin/format-syntax v7.1.0
   Parsing ./tst/go-class-model/v7/syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 
-Tool: bin/generate-project v7.0.1
+Tool: bin/generate-project v7.1.0
   Parsing ./tst/go-class-model/v7/syntax.cdsn...
   Validating the syntax...
   Generating ./tst/go-class-model/v7/ast/package_api.go...
@@ -94,24 +94,24 @@ Tool: bin/generate-project v7.0.1
   Generating ./tst/go-class-model/v7/module_api.go...
 Done.
 
-Tool: bin/generate-module v7.0.1
+Tool: bin/generate-module v7.1.0
 Done.
 
-Tool: bin/format-model v7.0.1
+Tool: bin/format-model v7.1.0
   Parsing the following model file:
     ./tst/go-collection-framework/v7/agent/package_api.go
   Validating the model...
   Formatting the model file...
 Done.
 
-Tool: bin/format-model v7.0.1
+Tool: bin/format-model v7.1.0
   Parsing the following model file:
     ./tst/go-collection-framework/v7/collection/package_api.go
   Validating the model...
   Formatting the model file...
 Done.
 
-Tool: bin/generate-classes v7.0.1
+Tool: bin/generate-classes v7.1.0
   Validating the package_api.go file...
   Generating the following classes...
     agent/collator.go
@@ -119,7 +119,7 @@ Tool: bin/generate-classes v7.0.1
     agent/sorter.go
 Done.
 
-Tool: bin/generate-classes v7.0.1
+Tool: bin/generate-classes v7.1.0
   Validating the package_api.go file...
   Generating the following classes...
     collection/association.go
@@ -130,28 +130,28 @@ Tool: bin/generate-classes v7.0.1
     collection/stack.go
 Done.
 
-Tool: bin/generate-module v7.0.1
+Tool: bin/generate-module v7.1.0
   Analyzing the following packages...
     ast/package_api.go
     grammar/package_api.go
   Generating the module_api.go file...
 Done.
 
-Tool: bin/create-syntax v7.0.1
+Tool: bin/create-syntax v7.1.0
   Generating ./tst/go-example-project/v7//syntax.cdsn...
 Done.
 
-Tool: bin/format-syntax v7.0.1
+Tool: bin/format-syntax v7.1.0
   Parsing ./tst/go-example-project/v7/syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.
 
-Tool: bin/create-model v7.0.1
+Tool: bin/create-model v7.1.0
   Generating ./tst/go-example-project/v7/example/package_api.go...
 Done.
 
-Tool: bin/format-model v7.0.1
+Tool: bin/format-model v7.1.0
   Parsing the following model file:
     ./tst/go-example-project/v7/example/package_api.go
   Validating the model...

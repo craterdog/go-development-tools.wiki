@@ -8,14 +8,14 @@ A new example `syntax.cdsn` syntax model file can be created using the
 Here is a quick example of its usage:
 ```console
 $ bin/create-syntax
-Tool: bin/create-syntax v7.0.1
+Tool: bin/create-syntax v7.1.0
   Usage: bin/create-syntax <directory>
 
 $ module=go-example-project
 $ directory=./tst/${module}
 
 $ bin/create-syntax ${directory}
-Tool: bin/create-syntax v7.0.1
+Tool: bin/create-syntax v7.1.0
   Generating ./tst/go-example-project/v2/syntax.cdsn...
 Done.
 ```

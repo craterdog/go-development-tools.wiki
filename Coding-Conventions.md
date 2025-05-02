@@ -2,7 +2,7 @@
 
 ## TL;DR
 This document:
- * Suggests [coding conventions](#words-to-live-by) for secure, consistent,
+ * Suggests [words to live by](#words-to-live-by) for secure, consistent,
    maintainable Go code;
  * Defines a [class-based approach](#class-based-approach) residing on top of
    the Go programming language;
@@ -11,7 +11,7 @@ This document:
  * And recommends a template-driven [code generator](#code-generation) which
    generates concrete class files that follow these coding conventions.
 
-![Go Module](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/docs/images/GoModule.jpg)
+![Go Module](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/docs/images/Go%20Module.jpg)
 
 A quick example:
 ```go
@@ -258,7 +258,7 @@ a typical Go module as follows:
    * class declarations
    * instance declarations
    * aspect declarations
- * `/<package>/<class>.go`
+ * `/<package>/<Class>.go`
    * class interface
    * instance interface
    * protected interface
@@ -269,25 +269,25 @@ Here is what the directory structure might look like for a typical Go module
 using this approach:
 ```
 ├── module_api.go
-├── Module_test.go
+├── module_test.go
 ├── agent
 │   ├── package_api.go
-│   ├── Package_test.go
-│   ├── collator.go
-│   ├── inspector.go
-│   ├── iterator.go
-│   └── sorter.go
+│   ├── package_test.go
+│   ├── Collator.go
+│   ├── Inspector.go
+│   ├── Iterator.go
+│   └── Sorter.go
 ├── collection
 │   ├── package_api.go
-│   ├── Package_test.go
-│   ├── array.go
-│   ├── association.go
-│   ├── catalog.go
-│   ├── list.go
-│   ├── map.go
-│   ├── queue.go
-│   ├── set.go
-│   └── stack.go
+│   ├── package_test.go
+│   ├── Array.go
+│   ├── Association.go
+│   ├── Catalog.go
+│   ├── List.go
+│   ├── Map.go
+│   ├── Queue.go
+│   ├── Set.go
+│   └── Stack.go
 ├── go.mod
 └── go.sum
 ```
@@ -296,7 +296,7 @@ the Go module directory structure, followed by a separate subdirectory for each
 package contained in the module.
 
 Within each package directory there is a `package_api.go` class model file—and its
-associated unit test file—followed by a `<class>.go` file for each concrete
+associated unit test file—followed by a `<Class>.go` file for each concrete
 class defined in the package.
 
 The names of the model and package files—and associated unit test files—are
@@ -423,11 +423,11 @@ go-example-module/
 	README.md
 	v4/
 		module_api.go
-		Module_test.go
+		module_test.go
 		...
 	v5/
 		module_api.go
-		Module_test.go
+		module_test.go
 		...
 ```
 The `module_api.go` file contains the promoted type declarations from the contained

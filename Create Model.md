@@ -8,7 +8,7 @@ A new example `package_spec.go` class model file can be created using the
 Here is a quick example of its usage:
 ```console
 $ bin/create-model
-Tool: bin/create-model v6.7.0
+Tool: bin/create-model v7.0.1
   Usage: bin/create-model <moduleName> <wikiPath> <packageName> <directory>
 
 $ module=go-example-project
@@ -18,7 +18,7 @@ $ packageName=example
 $ directory=./tst/${module}
 
 $ bin/create-model ${moduleName} ${wikiPath} ${packageName} ${directory}
-Tool: bin/create-model v6.7.0
+Tool: bin/create-model v7.0.1
   Generating ./tst/go-example-project/v2/example/package_spec.go...
 Done.
 ```

@@ -11,21 +11,21 @@ the `bin/generate-project` tool.
 Here is a quick example of its usage:
 ```console
 $ bin/generate-project
-Tool: bin/generate-project v6.3.0
+Tool: bin/generate-project v7.0.1
   Usage: bin/generate-project <moduleName> <wikiPath> <directory>
 
 $ module=go-class-model
-$ moduleName=github.com/craterdog/${module}/v5
+$ moduleName=github.com/craterdog/${module}/v7
 $ wikiPath=https://github.com/craterdog/${module}/wiki
 $ directory=./tst/${module}
 
-$ bin/generate-project ${moduleName} ${wikiPath} ${directory}/v5/
-Tool: bin/generate-project v6.3.0
-  Parsing ./tst/go-class-model/v5/syntax.cdsn...
+$ bin/generate-project ${moduleName} ${wikiPath} ${directory}/v7/
+Tool: bin/generate-project v7.0.1
+  Parsing ./tst/go-class-model/v7/syntax.cdsn...
   Validating the syntax...
-  Generating ./tst/go-class-model/v5/ast/package_spec.go...
-  Generating ./tst/go-class-model/v5/grammar/package_spec.go...
-  Generating ./tst/go-class-model/v5/module_spec.go...
+  Generating ./tst/go-class-model/v7/ast/package_spec.go...
+  Generating ./tst/go-class-model/v7/grammar/package_spec.go...
+  Generating ./tst/go-class-model/v7/module_spec.go...
 Done.
 
 $ gofmt -w tst  # Run go fmt on the generated test files.

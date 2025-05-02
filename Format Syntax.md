@@ -9,12 +9,12 @@ the `bin/format-syntax` tool.
 Here is a quick example of its usage:
 ```console
 $ bin/format-syntax
-Tool: bin/format-syntax v6.3.0
+Tool: bin/format-syntax v7.0.1
   Usage: bin/format-syntax <syntaxFile>
 
-$ bin/format-syntax tst/go-syntax-notation/v6/syntax.cdsn
-Tool: bin/format-syntax v6.3.0
-  Parsing tst/go-syntax-notation/v6/syntax.cdsn...
+$ bin/format-syntax tst/go-syntax-notation/v7/syntax.cdsn
+Tool: bin/format-syntax v7.0.1
+  Parsing tst/go-syntax-notation/v7/syntax.cdsn...
   Validating the syntax...
   Formatting the syntax file...
 Done.

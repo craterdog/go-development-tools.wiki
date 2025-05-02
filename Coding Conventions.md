@@ -337,14 +337,14 @@ in a source code repository like https://github.com/craterdog/go-class-model.
 
 In fact, the above link refers to the source code repository for the Go class
 model project itself.  We will use code from the
-[/module_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/module_spec.go)
+[/module_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/module_spec.go)
 file for this repository as examples while discussing how Go modules fit into
 our Go class model approach.
 
 The Go class model project contains the two packages that are referenced by the
 `module_spec.go` file:
- * [/ast/package_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/ast/package_spec.go) declares the structural classes representing the _abstract syntax tree_ (AST) for class models defined in a `package_spec.go` file.
- * [/grammar/package_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v5/grammar/package_spec.go) declares the agent classes allowing class models defined in a `package_spec.go` file to be parsed, validated and reformatted in a canonical way.
+ * [/ast/package_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/ast/package_spec.go) declares the structural classes representing the _abstract syntax tree_ (AST) for class models defined in a `package_spec.go` file.
+ * [/grammar/package_spec.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/grammar/package_spec.go) declares the agent classes allowing class models defined in a `package_spec.go` file to be parsed, validated and reformatted in a canonical way.
 
 Each `package_spec.go` file declares the classes that are exported by that package
 and may help add context for you when viewing the examples from the `module_spec.go`
@@ -360,7 +360,7 @@ When importing a package from a module we include a three character alias for
 that package to make it easier to reference in the code:
 ```go
 import (
-	gra "github.com/craterdog/go-class-model/v5/grammar"
+	gra "github.com/craterdog/go-class-model/v7/grammar"
 )
 ```
 
@@ -488,15 +488,15 @@ multiple import statements—each with the same module path but with different
 package names, for example:
 ```go
 import (
-	ast "github.com/craterdog/go-class-model/v5/ast"
-	gra "github.com/craterdog/go-class-model/v5/grammar"
+	ast "github.com/craterdog/go-class-model/v7/ast"
+	gra "github.com/craterdog/go-class-model/v7/grammar"
 )
 ```
 We can simplify this by "promoting" the type declarations and class constructors
 to the module-level.  Then a single import of the module path will suffice:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v5"
+	mod "github.com/craterdog/go-class-model/v7"
 )
 ```
 The next few sections describe how package promotion works.
@@ -594,7 +594,7 @@ passed in and is a function rather than a method which makes calling it simpler,
 for example:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v5"
+	mod "github.com/craterdog/go-class-model/v7"
 )
 
 	// Define the arguments.
@@ -646,10 +646,10 @@ done directly by appending the package name to the module path in the `import`
 statement:
 ```go
 import (
-	gra "github.com/craterdog/go-class-model/v5/grammar"
+	gra "github.com/craterdog/go-class-model/v7/grammar"
 )
 ```
-In this example, the module name is "github.com/craterdog/go-class-model/v5" and
+In this example, the module name is "github.com/craterdog/go-class-model/v7" and
 the package name is "grammar".  The short-hand notation for referencing this
 package in the code is "gra", for example:
 ```go
@@ -683,8 +683,8 @@ Here is an example:
 ```go
 import (
 	fmt "fmt"
-	fra "github.com/craterdog/go-collection-framework/v5"
-	mod "github.com/craterdog/go-class-model/v5"
+	fra "github.com/craterdog/go-collection-framework/v7"
+	mod "github.com/craterdog/go-class-model/v7"
 	osx "os"
 	str "strings"
 )
@@ -749,7 +749,7 @@ on interfaces, not on each other.
 package grammar
 
 import (
-	ast "github.com/craterdog/go-class-model/v5/ast"
+	ast "github.com/craterdog/go-class-model/v7/ast"
 	...
 )
 

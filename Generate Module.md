@@ -15,16 +15,20 @@ Here is a quick example of its usage:
 
 ```console
 $ bin/generate-module
-Tool: bin/generate-module v6.3.0
+Tool: bin/generate-module v7.0.1
   Usage: bin/generate-module <moduleName> <wikiPath> <directory> <package>+
 
 $ module=go-collection-framework
-$ moduleName=github.com/craterdog/${module}/v5
+$ moduleName=github.com/craterdog/${module}/v7
 $ wikiPath=https://github.com/craterdog/${module}/wiki
 $ directory=./tst/${module}
 
-$ bin/generate-module ${moduleName} ${wikiPath} ${directory}/v5/ agent collection
-Tool: bin/generate-module v6.3.0
+$ bin/generate-module ${moduleName} ${wikiPath} ${directory}/v7/ agent collection
+Tool: bin/generate-module v7.0.1
+  Analyzing the following packages...
+    agent/package_spec.go
+    collection/package_spec.go
+  Generating the module_spec.go file...
 Done.
 
 $ gofmt -w tst  # Run go fmt on the generated test files.

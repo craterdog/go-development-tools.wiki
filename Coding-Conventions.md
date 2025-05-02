@@ -118,7 +118,7 @@ in the class interface for each class.
 
 This class-based model is used extensively throughout each section of this
 coding conventions document.  The coding conventions section of the "sidebar" in
-the upper right corner [↗️](#Wiki-Pages-Box) of your screen—or on a phone, at the
+the upper right corner [↗️](#wiki-pages-box) of your screen—or on a phone, at the
 bottom of your screen—outlines the structure of the class-based model and gives
 you access to the major sections of this document.
 

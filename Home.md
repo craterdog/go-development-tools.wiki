@@ -114,20 +114,20 @@ Done.
 Tool: bin/generate-classes v7.1.0
   Validating the package_api.go file...
   Generating the following classes...
-    agent/collator.go
-    agent/iterator.go
-    agent/sorter.go
+    agent/Collator.go
+    agent/Iterator.go
+    agent/Sorter.go
 Done.
 
 Tool: bin/generate-classes v7.1.0
   Validating the package_api.go file...
   Generating the following classes...
-    collection/association.go
-    collection/catalog.go
-    collection/list.go
-    collection/queue.go
-    collection/set.go
-    collection/stack.go
+    collection/Association.go
+    collection/Catalog.go
+    collection/List.go
+    collection/Queue.go
+    collection/Set.go
+    collection/Stack.go
 Done.
 
 Tool: bin/generate-module v7.1.0

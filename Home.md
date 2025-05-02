@@ -138,7 +138,7 @@ Tool: bin/generate-module v7.1.0
 Done.
 
 Tool: bin/create-syntax v7.1.0
-  Generating ./tst/go-example-project/v7//syntax.cdsn...
+  Generating ./tst/go-example-project/v7/syntax.cdsn...
 Done.
 
 Tool: bin/format-syntax v7.1.0

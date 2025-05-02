@@ -57,8 +57,8 @@ import (
 This document defines the coding conventions and idioms that are used in all
 _Crater Dog Technologies™_ (aka "craterdog") `github` projects.  It also
 describes how to use a code generation tool to generate the concrete class
-implementations for each abstract class declared in a `package_api.go` file for the
-Go package providing the classes.
+implementations for each abstract class declared in a `package_api.go` file for
+the Go package providing the classes.
 
 ⚠️  This alert symbol is used throughout the document to highlight novel concepts
 and to point out places where our coding conventions differ from the conventions
@@ -117,9 +117,10 @@ on a specific instances of the concrete class.  Class constructors are declared
 in the class interface for each class.
 
 This class-based model is used extensively throughout each section of this
-coding conventions document.  The "sidebar" in the upper right corner [↗️](Home)
-of your screen outlines the structure of the class-based model and gives you
-access to the major sections of the document.
+coding conventions document.  The coding conventions section of the "sidebar" in
+the upper right corner [↗️](#Wiki-Pages-Box) of your screen—or on a phone, at the
+bottom of your screen—outlines the structure of the class-based model and gives
+you access to the major sections of this document.
 
 ### Words to Live By
 To set the stage, we share some maxims that we think are valuable when it comes

@@ -1,7 +1,7 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
-A valid `package_spec.go` class model can be used to generate a class template for
+A valid `package_api.go` class model can be used to generate a class template for
 the concrete class implementation of each abstract class defined in the class
 model using the `bin/generate-classes` tool.
 
@@ -20,7 +20,7 @@ $ moduleName=github.com/craterdog/${module}/v7
 
 $ bin/generate-classes ${moduleName} ${directory}/v7/ collection
 Tool: bin/generate-classes v7.0.1
-  Validating the package_spec.go file...
+  Validating the package_api.go file...
   Generating the following classes...
     collection/Association.go
     collection/Catalog.go
@@ -32,7 +32,7 @@ Done.
 
 $ gofmt -w tst  # Run go fmt on the generated test files.
 ```
-⚠️  Any errors in the format of the `package_spec.go` file will be flagged.
+⚠️  Any errors in the format of the `package_api.go` file will be flagged.
 
 Each generated template class defines the full implementation of as many methods
 and functions as possible, and provides a skeleton implementation for the rest

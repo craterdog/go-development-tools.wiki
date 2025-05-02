@@ -4,19 +4,19 @@
 This `github` project provides command-line tools for Go development projects
 that want to follow the [Crater Dog Coding Conventions](Coding-Conventions).
 It helps with the following types of Go programming tasks:
-1. The creation of a Go `package_spec.go` file containing an example class model
+1. The creation of a Go `package_api.go` file containing an example class model
    definition.  This file should then be modified to contain the abstract type
    definitions for the desired class model using the example type definitions
    as a guideline.
-1. The parsing, validation and reformatting of the updated Go `package_spec.go` file.
+1. The parsing, validation and reformatting of the updated Go `package_api.go` file.
    The file will be reformatted in a canonical way and any errors in the class
    model syntax flagged.
 1. The generation of a concrete class implementation file for each abstract
-   class defined in the `package_spec.go` file.  The implementation files can then
+   class defined in the `package_api.go` file.  The implementation files can then
    be updated to include the actual implementation of each method.
-1. The generation of a Go `module_spec.go` file that _promotes_ the exported
+1. The generation of a Go `module_api.go` file that _promotes_ the exported
    interfaces for all the packages contained in the module.  Global functions
-   may be added to the `module_spec.go` file that make using the classes simpler.
+   may be added to the `module_api.go` file that make using the classes simpler.
 
 In addition, this project provides support for the following language syntax
 model related tasks:
@@ -72,9 +72,9 @@ Done.
 Tool: bin/generate-project v7.0.1
   Parsing ./tst/go-syntax-notation/v7/syntax.cdsn...
   Validating the syntax...
-  Generating ./tst/go-syntax-notation/v7/ast/package_spec.go...
-  Generating ./tst/go-syntax-notation/v7/grammar/package_spec.go...
-  Generating ./tst/go-syntax-notation/v7/module_spec.go...
+  Generating ./tst/go-syntax-notation/v7/ast/package_api.go...
+  Generating ./tst/go-syntax-notation/v7/grammar/package_api.go...
+  Generating ./tst/go-syntax-notation/v7/module_api.go...
 Done.
 
 Tool: bin/generate-module v7.0.1
@@ -89,9 +89,9 @@ Done.
 Tool: bin/generate-project v7.0.1
   Parsing ./tst/go-class-model/v7/syntax.cdsn...
   Validating the syntax...
-  Generating ./tst/go-class-model/v7/ast/package_spec.go...
-  Generating ./tst/go-class-model/v7/grammar/package_spec.go...
-  Generating ./tst/go-class-model/v7/module_spec.go...
+  Generating ./tst/go-class-model/v7/ast/package_api.go...
+  Generating ./tst/go-class-model/v7/grammar/package_api.go...
+  Generating ./tst/go-class-model/v7/module_api.go...
 Done.
 
 Tool: bin/generate-module v7.0.1
@@ -99,20 +99,20 @@ Done.
 
 Tool: bin/format-model v7.0.1
   Parsing the following model file:
-    ./tst/go-collection-framework/v7/agent/package_spec.go
+    ./tst/go-collection-framework/v7/agent/package_api.go
   Validating the model...
   Formatting the model file...
 Done.
 
 Tool: bin/format-model v7.0.1
   Parsing the following model file:
-    ./tst/go-collection-framework/v7/collection/package_spec.go
+    ./tst/go-collection-framework/v7/collection/package_api.go
   Validating the model...
   Formatting the model file...
 Done.
 
 Tool: bin/generate-classes v7.0.1
-  Validating the package_spec.go file...
+  Validating the package_api.go file...
   Generating the following classes...
     agent/collator.go
     agent/iterator.go
@@ -120,7 +120,7 @@ Tool: bin/generate-classes v7.0.1
 Done.
 
 Tool: bin/generate-classes v7.0.1
-  Validating the package_spec.go file...
+  Validating the package_api.go file...
   Generating the following classes...
     collection/association.go
     collection/catalog.go
@@ -132,9 +132,9 @@ Done.
 
 Tool: bin/generate-module v7.0.1
   Analyzing the following packages...
-    ast/package_spec.go
-    grammar/package_spec.go
-  Generating the module_spec.go file...
+    ast/package_api.go
+    grammar/package_api.go
+  Generating the module_api.go file...
 Done.
 
 Tool: bin/create-syntax v7.0.1
@@ -148,12 +148,12 @@ Tool: bin/format-syntax v7.0.1
 Done.
 
 Tool: bin/create-model v7.0.1
-  Generating ./tst/go-example-project/v7/example/package_spec.go...
+  Generating ./tst/go-example-project/v7/example/package_api.go...
 Done.
 
 Tool: bin/format-model v7.0.1
   Parsing the following model file:
-    ./tst/go-example-project/v7/example/package_spec.go
+    ./tst/go-example-project/v7/example/package_api.go
   Validating the model...
   Formatting the model file...
 Done.

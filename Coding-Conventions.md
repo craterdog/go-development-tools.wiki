@@ -336,7 +336,7 @@ class-based approach starting with the Go modules themselves.
 
 ## Modules
 A module is the most coarse grained concept in Go. It is maintained as a unit
-in a source code repository like https://github.com/craterdog/go-class-model.
+in a source code repository like `https://github.com/craterdog/go-class-model`.
 
 In fact, the above link refers to the source code repository for the Go class
 model project itself.  We will use code from the
@@ -359,19 +359,19 @@ repository.  We prefix each module name with the programming language used in
 the project, for example: `go-class-model`.  There is no real benefit to using
 terse module names so make sure the name is informative.
 
-When importing a package from a module we include a three character alias for
-that package to make it easier to reference in the code:
+When importing a module into a program we include a three character alias for
+that module to make it easier to reference in the code:
 ```go
 import (
-	gra "github.com/craterdog/go-class-model/v7/grammar"
+	mod "github.com/craterdog/go-class-model/v7"
 )
 ```
 
 ### Version Numbers
-Go modules are _released_ for general consumption as a single unit.  Each
-release is assigned a version string when it is released.  At any one time there
-may be multiple versions of a module available for use (i.e. "v2.0.0", "v2.3.1",
-"v3.1.0" etc.).
+Each Go module is _released_ for general consumption as a single unit.  A
+release is assigned a unique version string when it is released.  At any one
+time there may be multiple versions of a module available for use (i.e.
+"v2.0.0", "v2.3.1", "v3.1.0" etc.).
 
 The rules for the
 [versioning of Go modules](https://go.dev/ref/mod#major-version-suffixes)
@@ -410,7 +410,7 @@ go-example-module/
 ```
 Nice and clean!
 
-⚠️  Note that to be pragmatic, it really only makes sense to maintain two major
+⚠️  Note—that to be pragmatic—it really only makes sense to maintain two major
 versions of a module at any given time: the latest version—which is actively
 being worked on—and the previous version—which has been _deprecated_ and is in
 "bug fix only" mode.
@@ -436,6 +436,8 @@ go-example-module/
 The `module_api.go` file contains the promoted type declarations from the contained
 packages, class constructor functions for the classes declared in those
 packages, and any additional global functions that use the class declarations.
+The `module_test.go` file contains the unit tests for the exported module API.
+
 Here is a simple example of the structure of a `module_api.go` file:
 ```go
 /*
@@ -452,7 +454,7 @@ Here is a simple example of the structure of a `module_api.go` file:
 
 /*
 ┌────────────────────────────────── WARNING ───────────────────────────────────┐
-│            This "module_api.go" file was automatically generated.           │
+│            This "module_api.go" file was automatically generated.            │
 │      Updates to any part of this file—other than the Module Description      │
 │             and the Global Functions sections may be overwritten.            │
 └──────────────────────────────────────────────────────────────────────────────┘
@@ -469,7 +471,6 @@ For detailed documentation on this entire module refer to the wiki:
 package module
 
 import (
-	fmt "fmt"
 	...
 )
 
@@ -495,8 +496,9 @@ import (
 	gra "github.com/craterdog/go-class-model/v7/grammar"
 )
 ```
-We can simplify this by "promoting" the type declarations and class constructors
-to the module-level.  Then a single import of the module path will suffice:
+Our `module_api.go` file promotes the type declarations and class constructors
+exported from each package to the module-level.  Then a single import of the
+module path will suffice:
 ```go
 import (
 	mod "github.com/craterdog/go-class-model/v7"
@@ -515,9 +517,9 @@ module-level.  Here is an example of some type aliases promoted in our example
 // Ast
 
 type (
-	AbstractionLike          = ast.AbstractionLike
-	AdditionalArgumentLike   = ast.AdditionalArgumentLike
-	AdditionalConstraintLike = ast.AdditionalConstraintLike
+	AbstractionClassLike          = ast.AbstractionClassLike
+	AdditionalArgumentClassLike   = ast.AdditionalArgumentClassLike
+	AdditionalConstraintClassLike = ast.AdditionalConstraintClassLike
 	...
 )
 
@@ -534,10 +536,10 @@ const (
 )
 
 type (
-	FormatterLike = gra.FormatterLike
-	ParserLike    = gra.ParserLike
-	ScannerLike   = gra.ScannerLike
-	TokenLike     = gra.TokenLike
+	FormatterClassLike = gra.FormatterClassLike
+	ParserClassLike    = gra.ParserClassLike
+	ScannerClassLike   = gra.ScannerClassLike
+	TokenClassLike     = gra.TokenClassLike
 	...
 )
 
@@ -547,16 +549,15 @@ packages for the module.  It is important to remember that a type alias is just
 a renaming of the package type.  It does _not_ declare a new type.  So the type
 alias can be used anywhere the aliased type could have been used.
 
-⚠️  Note that Go's type aliasing implementation does not (yet) handle _generic_
-types as true _name_ aliasing.  The Go development team has
-[stated](https://go.dev/blog/alias-names) that this will be fully supported in
-Go 1.24 (around February 2025).  Until then, type promotion will not work with
-generic types and interfaces.  Once Go 1.24 is available (and working correctly)
-the code generation capabilities will be updated to include generic type aliases
-in the `module_api.go` file.
+⚠️  Note that Go's type aliasing implementation before Go version 1.24 did not
+handle _generic_ types as true _name_ aliasing.  The Go development team claims
+that this is now fully supported in Go 1.24 (released in February 2025).  We
+have not yet verified that it is working correctly, but should be able to in
+the next few months and will update the code generation capabilities for the
+`module_api.go` file to support generic type aliases accordingly.
 
-Also, type aliasing is only recommended by the Go development team
-when migrating code in a graceful manner and not as a general practice.
+Also as a side note, type aliasing is only recommended by the Go development
+team when migrating code in a graceful manner and not as a general practice.
 However, declaring type aliases in our `module_api.go` file—that can be used
 anywhere in our code where the aliased type can be used—is exactly what we want
 when we are "promoting" a package-level type to a module-level type.

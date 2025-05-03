@@ -223,9 +223,9 @@ templates that meet our coding standards.  We provide this type of code
 generation as a companion to these coding guidelines.
 
 ### Class-Based Approach
-These maxims—along with years of experience—have led us to define higher-level
-concepts that follow a more traditional, non-object-oriented, class-based
-approach to Go code development.
+These maxims—along with many years of development experience—have led us to
+define higher-level concepts that follow a more traditional,
+non-object-oriented, class-based approach to Go code development.
 
 ⚠️  The Go language supports only very weak inheritance and polymorphism, and
 since—as mentioned above—many developers abuse object-oriented programming by
@@ -241,28 +241,30 @@ _instances_ of the class are all objects of that type.  A _method_ is a
 function that operates on _either_ a class, or a single instance of a class.
 Both classes and instances of classes are accessed by reference through abstract
 interfaces.  These interfaces are declared in a `package_api.go` file located in
-the package directory for the classes and are exported by that package.
+the package directory for the classes and are exported by that package.  Since
+a package only exports abstract interfaces, one package cannot depend on any
+concrete classes from another package.
 
-A Go module consists of a set of packages each with its own directory.  We add a
-`module_api.go` file to the root directory which "promotes" the package-level
-exports to the module-level.
+⚠️  A Go module consists of a set of packages—each in its own subdirectory.  We
+add a `module_api.go` file to the root directory which "promotes" the
+package-level exported interfaces to the module-level.
 
-⚠️  The higher-level concepts for our class-based approach are organized within
-a typical Go module as follows:
+The higher-level concepts for our class-based approach are organized within a
+typical Go module as follows:
  * `/module_api.go`
-   * type aliases
-   * class constructors
-   * global functions
+   * Type Aliases
+   * Class Constructors
+   * Global Functions
  * `/<package>/package_api.go`
-   * type declarations
-   * functional<sup>*</sup> declarations
-   * class declarations
-   * instance declarations
-   * aspect declarations
+   * Type Declarations
+   * Functional<sup>*</sup> Declarations
+   * Class Declarations
+   * Instance Declarations
+   * Aspect Declarations
  * `/<package>/<Class>.go`
-   * class interface
-   * instance interface
-   * protected interface
+   * Class Interface
+   * Instance Interface
+   * Protected Interface
 
 <sup>*</sup>We define a _functional_ as a function signature declared as a type.
 
@@ -306,25 +308,25 @@ capitalized so that they appear first in a directory listings.
 ### Code Generation
 ⚠️  As mentioned above, most of these files can be automatically generated—during
 the development process—in compliance with our class-based model coding
-standards.  The high-level process is as follows:
-1. Generate a new empty Go module with initial version `v2` and a specified
-   list of package names.
-1. Edit the `package_api.go` file in each package directory to add in the
-   following:
+conventions.  The high-level process is as follows:
+1. Create a new Go module directory with initial version `v2/` and subdirectories
+   for each of the packages contained in that module.
+1. Generate the `go.mod` file in the `v2/` directory.
+1. For each package create a `package_api.go` file in the package directory
+   containing the following declarations for the class model:
    * type declarations
    * functional declarations
    * class declarations
    * instance declarations
    * aspect declaration
 1. Generate the `module_api.go` file in the `v2/` directory based on the
-   `package_api.go` files in the subdirectories.
+   `package_api.go` files in each subdirectory.
 1. Add a description of the module—and any global functions that use the
    declarations in the packages—to the newly generated `module_api.go` file.
-1. Generate templates for the concrete class files within each package directory
-   based on the corresponding `package_api.go` file.
-1. Add in any class constant and instance attribute initializations required,
-   and the method implementations needed to implement the public methods
-   exported by each class.
+1. Generate the concrete class files for each abstract class defined in the
+   `package_api.go` file within each package subdirectory.
+1. Add in class constant and instance attribute initializations, and provide
+   method implementations for any method skeletons marked with "TBD".
 
 For a detailed look at the code generation capabilities click
 [here](https://github.com/craterdog/go-development-tools/wiki).

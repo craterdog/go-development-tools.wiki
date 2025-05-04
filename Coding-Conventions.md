@@ -707,10 +707,10 @@ import (
 ```
 
 ⚠️  Instead, we recommend longer, descriptive package names and assign to each a
-short _three_ character variable name—usually the first three letters of the
-package name excluding any version suffix.  This makes package references in the
-code terse—but still recognizable—while making the import section informative.
-Here is an example:
+short _three_ character alias—usually the first three letters of one of
+the words in the package name and excluding the version suffix.  This makes
+package references in the code terse—but still recognizable—while making the
+import section informative.  Here is an example:
 ```go
 import (
 	fmt "fmt"
@@ -770,7 +770,7 @@ For detailed documentation on this package refer to the wiki:
 
 This package follows the Crater Dog Technologies™ Go Coding Conventions located
 here:
-  - https://github.com/craterdog/go-class-model/wiki
+  - https://github.com/craterdog/go-development-tools/wiki/Coding-Conventions
 
 Additional concrete implementations of the classes declared by this package can
 be developed and used seamlessly since the interface declarations only depend on
@@ -799,14 +799,14 @@ import (
 // ASPECT DECLARATIONS
 ...
 ```
-Within each major section (...) of the `package_api.go` file the type and interface
-declarations should be alphabetized to make them easier to find.  We will cover
-each of the major sections—in great detail—in subsequent sections of this
-document.
+Within each major section (...) of the `package_api.go` file the type and
+interface declarations should be alphabetized to make them easier to find.  We
+will cover each of the major sections—in great detail—in subsequent sections of
+this document.
 
-Since the `package_api.go` file declares the API for the package, when something
-changes in a `package_api.go` file for one or more of the packages in a module—the
-version number of the _module_ should be updated as follows:
+Since the `package_api.go` file declares the API for a package, when something
+changes in the API for one or more of the packages in a module—the version
+number of the _module_ should be updated as follows:
  * _Major Version_ - When any of the existing exported declarations change or
    are removed, the major version should be incremented
    (e.g. `v2.3.4` -> `v3.0.0`) since it is no longer _backward compatible_ with

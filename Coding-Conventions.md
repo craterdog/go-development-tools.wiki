@@ -19,38 +19,38 @@ import (
 	exa "example"
 )
 
-	// Retrieve an abstract reference to a concrete class.
-	var arrayClass = exa.ArrayClass[string]()
+// Retrieve an abstract reference to a concrete class.
+var arrayClass = exa.ArrayClass[string]()
 
-	// Construct an instance of the class.
-	var array = arrayClass.Array(
-		[]string{
-			"alpha",
-			"beta",
-			"gamma",
-			"delta",
-		},
-	)
+// Construct an instance of the class.
+var array = arrayClass.Array(
+	[]string{
+		"alpha",
+		"beta",
+		"gamma",
+		"delta",
+	},
+)
 
-	// Call a method on the instance.
-	array.SortValuesWithRanker(
-		func(
-			first string,
-			second string,
-		) exa.Rank {
-			switch {
-			case first < second:
-				return exa.LesserRank
-			case first > second:
-				return exa.GreaterRank
-			default:
-				return exa.EqualRank
-			}
-		},
-	)
+// Call a method on the instance.
+array.SortValuesWithRanker(
+	func(
+		first string,
+		second string,
+	) exa.Rank {
+		switch {
+		case first < second:
+			return exa.LesserRank
+		case first > second:
+			return exa.GreaterRank
+		default:
+			return exa.EqualRank
+		}
+	},
+)
 
-	// array: ["alpha" "beta" "delta" "gamma"]
-	fmt.Printf("array: %q\n", array)
+// array: ["alpha" "beta" "delta" "gamma"]
+fmt.Printf("array: %q\n", array)
 ```
 
 ## Overview
@@ -298,8 +298,8 @@ There is a `module_api.go` file—and its associated unit test file—at the roo
 the Go module directory structure, followed by a separate subdirectory for each
 package contained in the module.
 
-Within each package directory there is a `package_api.go` class model file—and its
-associated unit test file—followed by a `<Class>.go` file for each concrete
+Within each package directory there is a `package_api.go` class model file—and
+its associated unit test file—followed by a `<Class>.go` file for each concrete
 class defined in the package.
 
 The names of the model and package files—and associated unit test files—are
@@ -346,12 +346,16 @@ our Go class model approach.
 
 The Go class model project contains the two packages that are referenced by the
 `module_api.go` file:
- * [/ast/package_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/ast/package_api.go) declares the structural classes representing the _abstract syntax tree_ (AST) for class models defined in a `package_api.go` file.
- * [/grammar/package_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/grammar/package_api.go) declares the agent classes allowing class models defined in a `package_api.go` file to be parsed, validated and reformatted in a canonical way.
+ * [/ast/package_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/ast/package_api.go)
+   declares the structural classes representing the _abstract syntax tree_ (AST)
+   for class models defined in a `package_api.go` file.
+ * [/grammar/package_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/grammar/package_api.go)
+   declares the agent classes allowing class models defined in a `package_api.go`
+   file to be parsed, validated and reformatted in a canonical way.
 
-Each `package_api.go` file declares the classes that are exported by that package
-and may help add context for you when viewing the examples from the `module_api.go`
-file.
+Each `package_api.go` file declares the classes that are exported by that
+package and may help add context for you when viewing the examples from the
+`module_api.go` file.
 
 ### Module Names
 The module name will be the same as the name of the project in the source code
@@ -433,10 +437,11 @@ go-example-module/
 		module_test.go
 		...
 ```
-The `module_api.go` file contains the promoted type declarations from the contained
-packages, class constructor functions for the classes declared in those
-packages, and any additional global functions that use the class declarations.
-The `module_test.go` file contains the unit tests for the exported module API.
+The `module_api.go` file contains the promoted type declarations from the
+contained packages, class constructor functions for the classes declared in
+those packages, and any additional global functions that use the class
+declarations.  The `module_test.go` file contains the unit tests for the
+exported module API.
 
 Here is a simple example of the structure of a `module_api.go` file:
 ```go
@@ -483,8 +488,8 @@ import (
 // GLOBAL FUNCTIONS
 ...
 ```
-Notice that the `module_api.go` file actually declares a top-level package called
-`module` that contains the exported module-level declarations.
+Notice that the `module_api.go` file actually declares a top-level package
+called `module` that contains the exported module-level declarations.
 
 ### Package Promotions
 Importing multiple packages from the same module into a Go file often requires
@@ -508,9 +513,9 @@ The next few sections describe how package promotion works.
 
 #### Type Aliases
 All (non-generic) type declarations from each of the packages contained in a
-module can be aliased by the `module_api.go` file so that they are exported at the
-module-level.  Here is an example of some type aliases promoted in our example
-`module_api.go` file:
+module can be aliased by the `module_api.go` file so that they are exported at
+the module-level.  Here is an example of some type aliases promoted in our
+example `module_api.go` file:
 ```go
 // TYPE ALIASES
 
@@ -637,9 +642,9 @@ conflict with Go keywords.  The code generation capabilities handle this case
 for you automatically.
 
 #### Global Functions
-A `module_api.go` file may also define some global functions that "up-level" some of
-the functionality implemented in the packages.  Here are a couple examples from
-our example `module_api.go` file:
+A `module_api.go` file may also define some global functions that "up-level"
+some of the functionality implemented in the packages.  Here are a couple
+examples from our example `module_api.go` file:
 ```go
 // GLOBAL FUNCTIONS
 
@@ -658,7 +663,8 @@ func ParseSource(
 }
 ```
 In each case, an _instance_ of the class is created using the class constructor
-and then a method is called on that instance.
+function defined earlier in the `module_api.go` file, and then a method is
+called on that instance.
 
 ⚠️  Since global functions tend to be custom made for a specific purpose, they
 cannot be automatically generated.  Therefore, as part of the re-generation
@@ -666,7 +672,7 @@ process any existing global function definitions are preserved.
 
 ## Packages
 A Go module contains one or more packages with each package residing in its
-own directory.  Dependencies on other packages within the same Go module are
+own subdirectory.  Dependencies on other packages within the same Go module are
 done directly by appending the package name to the module path in the `import`
 statement:
 ```go
@@ -678,12 +684,11 @@ In this example, the module name is "github.com/craterdog/go-class-model/v7" and
 the package name is "grammar".  The short-hand notation for referencing this
 package in the code is "gra", for example:
 ```go
-	var formatter = gra.FormatterClass().Formatter()
+var formatter = gra.FormatterClass().Formatter()
 ```
 In this example, we use the shorthand "gra." prefix to reference the class
 access function for the formatter class and then call the class constructor
-method on the class.  More about these concepts coming up in the next few
-sections.
+method on the class.
 
 ### Package Names
 The [Go best practices](https://go.dev/doc/effective_go#package-names)
@@ -698,6 +703,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+)
 ```
 
 ⚠️  Instead, we recommend longer, descriptive package names and assign to each a
@@ -728,8 +734,8 @@ that no private variables or functions are accidentally exported—since this ca
 cause possible security and threading issues.
 
 ⚠️  To make the exports easier to track, we create within each package directory
-a file named `package_api.go` that documents the purpose of the package and declares
-its _application programming interface_ (API).  For example:
+a file named `package_api.go` that documents the purpose of the package and
+declares its _application programming interface_ (API).  For example:
 ```go
 /*
 ................................................................................
@@ -745,7 +751,7 @@ its _application programming interface_ (API).  For example:
 
 /*
 ┌────────────────────────────────── WARNING ───────────────────────────────────┐
-│           This "package_api.go" file was automatically generated.           │
+│            This "package_api.go" file was automatically generated.           │
 │                     Any updates to it may be overwritten.                    │
 └──────────────────────────────────────────────────────────────────────────────┘
 
@@ -859,16 +865,16 @@ type Ordinal uint64
 The constrained types are still intrinsic Go data types and can be used anywhere
 the base data type can be used in Go code.  For example:
 ```go
-	// Try out identifiers.
-	var identifier Identifier = "Gopher"
-	var language = identifier[0:2]
+// Try out identifiers.
+var identifier Identifier = "Gopher"
+var language = identifier[0:2]
 
-	// Try out ordinals.
-	var ordinal Ordinal = 5
-	var six = ordinal + 1
+// Try out ordinals.
+var ordinal Ordinal = 5
+var six = ordinal + 1
 
-	fmt.Printf("%v %v %v\n", language, identifier, six)
-	// Go Gopher 6
+fmt.Printf("%v %v %v\n", language, identifier, six)
+// Go Gopher 6
 ```
 A constrained type may also be used as an _enumerated type_.  The constrained type
 specifies the type of each value in the enumerated type.  Our example `Array`
@@ -1035,27 +1041,27 @@ required by our maxims.
 The following code demonstrates the use of the class methods for the `Angle`
 concrete class which implements the `AngleClassLike` class interface:
 ```go
-	// Retrieve the angle class using the class access function.
-	var angleClass = exa.AngleClass()
+// Retrieve the angle class using the class access function.
+var angleClass = exa.AngleClass()
 
-	// Retrieve the class constants using the class constant methods.
-	var pi = angleClass.Pi()
-	var tau = angleClass.Tau()
+// Retrieve the class constants using the class constant methods.
+var pi = angleClass.Pi()
+var tau = angleClass.Tau()
 
-	// Call the class function methods.
-	var cosineOfTau = angleClass.Cosine(tau)
-	var piOverTwo = angleClass.Angle(pi.GetIntrinsic() / 2.0)
-	var sineOfPiOverTwo = angleClass.Sine(piOverTwo)
-	var piOverThree = angleClass.Angle(pi.GetIntrinsic() / 3.0)
-	var tangentOfPiOverThree = angleClass.Tangent(piOverThree)
-	fmt.Printf(
-		"cosine of tau: %f, sine of pi/2: %f, tangent of pi/3: %f\n",
-		cosineOfTau,
-		sineOfPiOverTwo,
-		tangentOfPiOverThree,
-	)
+// Call the class function methods.
+var cosineOfTau = angleClass.Cosine(tau)
+var piOverTwo = angleClass.Angle(pi.GetIntrinsic() / 2.0)
+var sineOfPiOverTwo = angleClass.Sine(piOverTwo)
+var piOverThree = angleClass.Angle(pi.GetIntrinsic() / 3.0)
+var tangentOfPiOverThree = angleClass.Tangent(piOverThree)
+fmt.Printf(
+	"cosine of tau: %f, sine of pi/2: %f, tangent of pi/3: %f\n",
+	cosineOfTau,
+	sineOfPiOverTwo,
+	tangentOfPiOverThree,
+)
 
-	// cosine of tau: 1.000000, sine of pi/2: 1.000000, tangent of pi/3: 1.732051
+// cosine of tau: 1.000000, sine of pi/2: 1.000000, tangent of pi/3: 1.732051
 ```
 
 #### Instance Declarations
@@ -1105,24 +1111,24 @@ be discussed in the [next](#aspect-declarations) section of this document.
 The following code demonstrates the use of the instance methods for the `Angle`
 concrete class which also implements the `AngleLike` class interface:
 ```go
-	// Retrieve the angle class using the class access function.
-	var angleClass = exa.AngleClass()
+// Retrieve the angle class using the class access function.
+var angleClass = exa.AngleClass()
 
-	// Retrieve a class constant using a class method.
-	var pi = angleClass.Pi()
+// Retrieve a class constant using a class method.
+var pi = angleClass.Pi()
 
-	// Call the principal instance methods on the constant.
-	var class = pi.GetClass()
-	var intrinsic = pi.GetIntrinsic()
-	var isZero = pi.IsZero()
-	fmt.Printf(
-		"class: %T, instrinsic: %f, is zero: %v\n",
-		class,
-		intrinsic,
-		isZero,
-	)
+// Call the principal instance methods on the constant.
+var class = pi.GetClass()
+var intrinsic = pi.GetIntrinsic()
+var isZero = pi.IsZero()
+fmt.Printf(
+	"class: %T, instrinsic: %f, is zero: %v\n",
+	class,
+	intrinsic,
+	isZero,
+)
 
-	// class: *example.angleClass_, instrinsic: 3.141593, is zero: false
+// class: *example.angleClass_, instrinsic: 3.141593, is zero: false
 ```
 ⚠️  Notice that the actual type returned by the `GetClass()` method is the
 concrete type `*example.angleClass_` rather than the abstract interface
@@ -1229,27 +1235,27 @@ Note the form of the multi-value result for the `GetParts()` method declaration.
 Since the `Angle` concrete class implements the `Angular` aspect interface we
 can make calls on that instance interface as follows:
 ```go
-	// Retrieve the angle class using the class access function.
-	var angleClass = exa.AngleClass()
+// Retrieve the angle class using the class access function.
+var angleClass = exa.AngleClass()
 
-	// Create an instance of an angle using a class constructor method.
-	var angle = angleClass.Angle(-1.23)
+// Create an instance of an angle using a class constructor method.
+var angle = angleClass.Angle(-1.23)
 
-	// Call some instance methods on the angle.
-	var normalized = angle.AsNormalized()
-	var degrees = angle.InUnits(exa.Degrees)
-	var radians = angle.InUnits(exa.Radians)
-	var x, y = angle.GetParts()
-	fmt.Printf(
-		"normalized: %f, degrees: %f, radians: %f, x: %f, y: %f\n",
-		normalized,
-		degrees,
-		radians,
-		x,
-		y,
-	)
+// Call some instance methods on the angle.
+var normalized = angle.AsNormalized()
+var degrees = angle.InUnits(exa.Degrees)
+var radians = angle.InUnits(exa.Radians)
+var x, y = angle.GetParts()
+fmt.Printf(
+	"normalized: %f, degrees: %f, radians: %f, x: %f, y: %f\n",
+	normalized,
+	degrees,
+	radians,
+	x,
+	y,
+)
 
-	// normalized: 4.712389, degrees: -90.000000, radians: -1.570796, x: 0.000000, y: -1.000000
+// normalized: 4.712389, degrees: -90.000000, radians: -1.570796, x: 0.000000, y: -1.000000
 ```
 This example takes advantage of a `Units` enumerated type declared in the
 `package_api.go` file.
@@ -1604,28 +1610,28 @@ the state of those arguments.
 Any code module that is dependent upon the `Array[V]` class would utilize
 this class function by doing something like this:
 ```go
-	// Retrieve the array class using the class access function.
-	var arrayClass = exa.ArrayClass[string]()
+// Retrieve the array class using the class access function.
+var arrayClass = exa.ArrayClass[string]()
 
-	// Create a couple instances of arrays using a class constructor method.
-	var first = arrayClass.Array(
-		[]string{
-			"alpha",
-			"beta",
-		},
-	)
-	var second = arrayClass.Array(
-		[]string{
-			"gamma",
-			"delta",
-		},
-	)
+// Create a couple instances of arrays using a class constructor method.
+var first = arrayClass.Array(
+	[]string{
+		"alpha",
+		"beta",
+	},
+)
+var second = arrayClass.Array(
+	[]string{
+		"gamma",
+		"delta",
+	},
+)
 
-	// Call the class function method to merge the two arrays into a third array.
-	var merged = arrayClass.Merge(first, second)
-	fmt.Printf("merged: %q\n", merged)
+// Call the class function method to merge the two arrays into a third array.
+var merged = arrayClass.Merge(first, second)
+fmt.Printf("merged: %q\n", merged)
 
-	// merged: ["alpha" "beta" "gamma" "delta"]
+// merged: ["alpha" "beta" "gamma" "delta"]
 ```
 Notice that the order of the values in the two arrays is preserved in the
 resultant array.
@@ -2224,9 +2230,9 @@ The class reference function completely hides this complexity from any module
 that is using it.  For example, to use both the `Angle` concrete class and the
 `Catalog[V]` concrete class we do the following:
 ```go
-	// Retrieve references to the concrete classes.
-	var angleClass = exa.AngleClass()
-	var catalogClass = exa.CatalogClass[int]()
+// Retrieve references to the concrete classes.
+var angleClass = exa.AngleClass()
+var catalogClass = exa.CatalogClass[int]()
 ```
 The only difference in these calls is that for the catalog we must specify its
 actual value type.

@@ -563,17 +563,35 @@ anywhere in our code where the aliased type can be used—is exactly what we wan
 when we are "promoting" a package-level type to a module-level type.
 
 #### Class Constructors
-The actual constructors for a concrete class defined in a module package are
-methods which operate on a concrete class object.  A single class may have
-multiple constructor methods—each of which takes a different list of arguments.
+Our class based model uses the
+[GoF Singleton Pattern](https://en.wikipedia.org/wiki/Singleton_pattern) to
+define a single _class object_ for each type of abstract class defined in a
+package.  Access to this class object is provided by a global function which
+returns a reference to the single class object, for example:
+```go
+	var class = gra.TokenClass()
+```
+
+The actual constructors for a class defined in a package are methods which
+operate on this single class object:
+```go
+	var class = gra.TokenClass()
+	var token = class.Token(
+		line,
+		position,
+		type_,
+		value,
+	)
+```
+A single class may have multiple constructor methods taking different arguments.
 
 ⚠️  We can make the concrete classes easier to instantiate by defining a
 module-level constructor function—for each concrete class constructor—in the
-`module_api.go` file.  Each constructor function delegates the construction process
-to the actual concrete class constructor defined in a package.
+`module_api.go` file.  Each constructor function delegates the construction
+process to the actual concrete class constructor defined in a package.
 
-Here is a simple example of a class constructor function using the type aliases
-declared above:
+Here is a simple example of a class constructor function defined in the
+`module_api.go` file using the type aliases declared above:
 ```go
 // CLASS CONSTRUCTORS
 

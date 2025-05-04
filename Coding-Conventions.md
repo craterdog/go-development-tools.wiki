@@ -822,15 +822,17 @@ number of the _module_ should be updated as follows:
 The rest of this document describes packages and classes in greater detail.
 We illustrate these concepts by showing code from an example package which
 consists of the following files:
- * [package_api.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/package_api.go) - The class model for the example package.
- * [angle.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/angle.go) - A concrete class that constrains the intrinsic Go `float64`
-   data type.
- * [array.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/array.go) - A generic concrete class that constrains the intrinsic Go
-   `[]any` data type.
- * [association.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/association.go) - A generic concrete
-   class that encapsulates a key-value pair as attributes.
- * [catalog.go](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/catalog.go) - A generic concrete class
-   that encapsulates an _ordered_ map-like catalog of key-value pairs.
+ * [package_api.go](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/package_api.go) -
+   The class model for the example package.
+ * [Angle.go](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/Angle.go) -
+   A concrete class that constrains the intrinsic Go `float64` data type.
+ * [Array.go](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/Array.go) -
+   A generic concrete class that constrains the intrinsic Go `[]any` data type.
+ * [Association.go](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/Association.go) -
+   A generic concrete class that encapsulates a key-value pair as attributes.
+ * [Catalog.go](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/Catalog.go) -
+   A generic concrete class that encapsulates an _ordered_ map-like catalog of
+   key-value pairs.
 
 Each of the bullets above is a link to the complete example code for the package
 or class.

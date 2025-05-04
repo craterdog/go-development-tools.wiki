@@ -569,19 +569,22 @@ define a single _class object_ for each type of abstract class defined in a
 package.  Access to this class object is provided by a global function which
 returns a reference to the single class object, for example:
 ```go
-	var class = gra.TokenClass()
+import (
+	gra "github.com/craterdog/go-class-model/v7/grammar"
+)
+
+var class = gra.TokenClass()
 ```
 
 The actual constructors for a class defined in a package are methods which
 operate on this single class object:
 ```go
-	var class = gra.TokenClass()
-	var token = class.Token(
-		line,
-		position,
-		type_,
-		value,
-	)
+var token = class.Token(
+	line,
+	position,
+	type_,
+	value,
+)
 ```
 A single class may have multiple constructor methods taking different arguments.
 
@@ -619,14 +622,14 @@ import (
 	mod "github.com/craterdog/go-class-model/v7"
 )
 
-	// Define the arguments.
-	var line uint = 17
-	var position uint = 23
-	var type_ = mod.CommentToken
-	var value = "/* Hello World! */"
+// Define the arguments.
+var line uint = 17
+var position uint = 23
+var type_ = mod.CommentToken
+var value = "/* Hello World! */"
 
-	// Call the constructor.
-	var token = mod.Token(line, position, type_, value)
+// Call the constructor.
+var token = mod.Token(line, position, type_, value)
 ```
 ⚠️  Notice that since `type` is a Go keyword, we append an underscore to the
 parameter name.  We use this approach consistently for any identifiers that

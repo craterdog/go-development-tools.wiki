@@ -404,13 +404,13 @@ This provides a us with a consistent directory structure across all versions
 and—at the same time—eliminates the clutter in the root directory.  So a typical
 project directory structure might look like this:
 ```
-go-example-module/
-	LICENSE
-	README.md
-	v2/
-	v3/
-	v4/
-	...
+└── go-example-module/
+    ├── LICENSE
+    ├── README.md
+    ├── v2/
+    ├── v3/
+    ├── v4/
+    └── ...
 ```
 Nice and clean!
 
@@ -425,17 +425,17 @@ Go module in the `module_api.go` file residing at the top level of a version
 directory within the Go module structure.  Extending our example project
 structure above we might see:
 ```
-go-example-module/
-	LICENSE
-	README.md
-	v4/
-		module_api.go
-		module_test.go
-		...
-	v5/
-		module_api.go
-		module_test.go
-		...
+└── go-example-module/
+    ├── LICENSE
+    ├── README.md
+    ├── v4/
+    │   ├── module_api.go
+    │   ├── module_test.go
+    │   └── ...
+    └── v5/
+        ├── module_api.go
+        ├── module_test.go
+        └── ...
 ```
 The `module_api.go` file contains the promoted type declarations from the
 contained packages, class constructor functions for the classes declared in

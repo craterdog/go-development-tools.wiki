@@ -1305,9 +1305,9 @@ generic `Sequential[V]` aspect interface where the sequential generic value type
 method signature.  Again, each interface only depends on other abstract types.
 
 This completes our discussion of the three kinds of the abstract interfaces:
- * [class](#class-declarations)
- * [instance](#instance-declarations)
- * [aspect](#aspect-declarations)
+ * [Class Declarations](#class-declarations)
+ * [Instance Declarations](#instance-declarations)
+ * [Aspect Declarations](#aspect-declarations)
 
 ## Classes
 Thus far, we have only discussed the package abstractions—what classes look like

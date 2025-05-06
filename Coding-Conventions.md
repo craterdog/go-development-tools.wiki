@@ -255,7 +255,7 @@ The higher-level concepts for our class-based approach are organized within a
 typical Go module as follows:
  * `/module_api.go`
    * Type Aliases
-   * Class Constructors
+   * Class Accessors
    * Global Functions
  * `/<package>/package_api.go`
    * Type Declarations
@@ -567,11 +567,11 @@ declaring type aliases in our `module_api.go` file—that can be used anywhere i
 our code where the aliased type can be used—is exactly what we want when we are
 "promoting" a package-level type to a module-level type.
 
-#### Class Constructors
+#### Class Accessors
 Our class based model uses the
 [GoF Singleton Pattern](https://en.wikipedia.org/wiki/Singleton_pattern) to
 define a single _class object_ for each type of abstract class defined in a
-package.  Access to this class object is provided by a global function which
+package.  Access to this class object is provided by an accessor function which
 returns a reference to the single class object, for example:
 ```go
 import (
@@ -2249,7 +2249,7 @@ The resulting concepts from the class-based model are neatly grouped into three
 exported namespaces:
  * [Modules](#modules)
    * [Type Aliases](#type-aliases)
-   * [Class Constructors](#class-constructors)
+   * [Class Accessors](#class-accessors)
    * [Global Functions](#global-functions)
  * [Packages](#packages)
    * [Type Declarations](#type-declarations)

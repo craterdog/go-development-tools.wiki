@@ -247,7 +247,9 @@ concrete classes from another package.
 
 ⚠️  A Go module consists of a set of packages—each in its own subdirectory.  We
 add a `module_api.go` file to the root directory which "promotes" the
-package-level exported interfaces to the module-level.
+package-level exported interfaces to the module-level.  The `module_api.go` file
+is designed with the users of the module in mind.  The package structure within
+a module is designed with the maintainers of the module in mind.
 
 The higher-level concepts for our class-based approach are organized within a
 typical Go module as follows:
@@ -367,7 +369,7 @@ When importing a module into a program we include a three character alias for
 that module to make it easier to reference in the code:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v7"
+	cla "github.com/craterdog/go-class-model/v7"
 )
 ```
 
@@ -506,7 +508,7 @@ exported from each package to the module-level.  Then a single import of the
 module path will suffice:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v7"
+	cla "github.com/craterdog/go-class-model/v7"
 )
 ```
 The next few sections describe how package promotion works.
@@ -555,17 +557,15 @@ a renaming of the package type.  It does _not_ declare a new type.  So the type
 alias can be used anywhere the aliased type could have been used.
 
 ⚠️  Note that Go's type aliasing implementation before Go version 1.24 did not
-handle _generic_ types as true _name_ aliasing.  The Go development team claims
-that this is now fully supported in Go 1.24 (released in February 2025).  We
-have not yet verified that it is working correctly, but should be able to in
-the next few months and will update the code generation capabilities for the
-`module_api.go` file to support generic type aliases accordingly.
+handle _generic_ types as true _name_ aliasing.  This has been fixed in Go 1.24,
+so that version of Go (or later) must be used for modules that define generic
+types.
 
-Also as a side note, type aliasing is only recommended by the Go development
-team when migrating code in a graceful manner and not as a general practice.
-However, declaring type aliases in our `module_api.go` file—that can be used
-anywhere in our code where the aliased type can be used—is exactly what we want
-when we are "promoting" a package-level type to a module-level type.
+Also as an aside, type aliasing is only recommended by the Go development team
+for migrating code in a graceful manner and not as a general practice.  However,
+declaring type aliases in our `module_api.go` file—that can be used anywhere in
+our code where the aliased type can be used—is exactly what we want when we are
+"promoting" a package-level type to a module-level type.
 
 #### Class Constructors
 Our class based model uses the
@@ -575,76 +575,73 @@ package.  Access to this class object is provided by a global function which
 returns a reference to the single class object, for example:
 ```go
 import (
-	gra "github.com/craterdog/go-class-model/v7/grammar"
+	cla "github.com/craterdog/go-class-model/v7"
 )
 
-var class = gra.TokenClass()
+var class = cla.FormatterClass()
 ```
 
 The actual constructors for a class defined in a package are methods which
-operate on this single class object:
+then operate on this single class object:
 ```go
-var token = class.Token(
-	line,
-	position,
-	type_,
-	value,
-)
+var formatter = class.Formatter()
 ```
 A single class may have multiple constructor methods taking different arguments.
 
-⚠️  We can make the concrete classes easier to instantiate by defining a
-module-level constructor function—for each concrete class constructor—in the
-`module_api.go` file.  Each constructor function delegates the construction
-process to the actual concrete class constructor defined in a package.
-
-Here is a simple example of a class constructor function defined in the
-`module_api.go` file using the type aliases declared above:
+⚠️  To make the concrete classes easier to instantiate we define a module-level
+constructor function—for each concrete class constructor—in the `module_api.go`
+file.  Each constructor function delegates the construction process to the
+actual concrete class constructor defined in a package.  Here is how this is
+done in our `go-class-model/v7/module_api.go` file:
 ```go
-// CLASS CONSTRUCTORS
+import (
+	gra "github.com/craterdog/go-class-model/v7/grammar"
+)
+...
 
-// Grammar/Token
+// CLASS ACCESSORS
 
-func Token(
-	line uint,
-	position uint,
-	type_ TokenType,
-	value string,
-) gra.TokenLike {
-	return gra.TokenClass().Token(
-		line,
-		position,
-		type_,
-		value,
-	)
+// Ast
+...
+
+// Grammar
+
+func FormatterClass() FormatterClassLike {
+	return gra.FormatterClass()
 }
+
+func Formatter() FormatterLike {
+	return FormatterClass().Formatter()
+}
+
+...
 ```
 This class constructor pattern handles the correct number of arguments being
 passed in and is a function rather than a method which makes calling it simpler,
-for example:
+for example, to create a new Token object:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v7"
+	cla "github.com/craterdog/go-class-model/v7"
 )
 
 // Define the arguments.
 var line uint = 17
 var position uint = 23
-var type_ = mod.CommentToken
+var type_ = cla.CommentToken
 var value = "/* Hello World! */"
 
 // Call the constructor.
-var token = mod.Token(line, position, type_, value)
+var token = cla.Token(line, position, type_, value)
 ```
-⚠️  Notice that since `type` is a Go keyword, we append an underscore to the
-parameter name.  We use this approach consistently for any identifiers that
-conflict with Go keywords.  The code generation capabilities handle this case
-for you automatically.
+⚠️  Notice that in this example, since `type` is a Go keyword, we append an
+underscore to the parameter name.  We use this approach consistently for any
+identifiers that conflict with Go keywords.  The code generation capabilities
+handle this case for you automatically.
 
 #### Global Functions
 A `module_api.go` file may also define some global functions that "up-level"
 some of the functionality implemented in the packages.  Here are a couple
-examples from our example `module_api.go` file:
+examples from our example `go-class-model/v7/module_api.go` file:
 ```go
 // GLOBAL FUNCTIONS
 
@@ -684,11 +681,10 @@ In this example, the module name is "github.com/craterdog/go-class-model/v7" and
 the package name is "grammar".  The short-hand notation for referencing this
 package in the code is "gra", for example:
 ```go
-var formatter = gra.FormatterClass().Formatter()
+var formatter gra.FormatterLike
 ```
 In this example, we use the shorthand "gra." prefix to reference the class
-access function for the formatter class and then call the class constructor
-method on the class.
+type.
 
 ### Package Names
 The [Go best practices](https://go.dev/doc/effective_go#package-names)
@@ -714,8 +710,8 @@ import section informative.  Here is an example:
 ```go
 import (
 	fmt "fmt"
-	fra "github.com/craterdog/go-collection-framework/v7"
-	mod "github.com/craterdog/go-class-model/v7"
+	col "github.com/craterdog/go-collection-framework/v7"
+	cla "github.com/craterdog/go-class-model/v7"
 	osx "os"
 	str "strings"
 )
@@ -837,7 +833,7 @@ consists of the following files:
 Each of the bullets above is a link to the complete example code for the package
 or class.
 
-### Basic Types
+### Simple Types
 The Go language allows us to _constrain_ its intrinsic types to make them more
 specific to an application needs.  The constrained types may include _generics_
 as well.  A Go variable that has a constrained type can only be assigned a value
@@ -934,7 +930,7 @@ declaration.  Note that each time we use this type in another type declaration
 we must _bind_ an actual type to the generic type `V`.
 
 ### Interface Types
-In addition to the _basic_ types declared in the `package_api.go` file, we can also
+In addition to the _simple_ types declared in the `package_api.go` file, we can also
 abstract out a package's class-based design into a set of class, instance and
 aspect _interface_ declarations.  We are then free to the develop concrete
 classes that implement these interfaces.
@@ -1032,8 +1028,8 @@ these patterns.
 And, since constants are "things" as well, they are named using the name of the
 constant which is a _noun_ phrases.  Each function may be either a noun phrase
 or a verb phrase depending on what it does and what it returns.  The functions
-in this example are each named as nouns for the mathematical concepts they
-represent.
+in the `Angle` class example are each named as nouns for the mathematical
+concepts they represent.
 
 ⚠️  Notice that the method signatures in the `AngleClassLike` interface all refer
 to the angle instances using the abstract `AngleLike` interface rather than on a
@@ -1068,7 +1064,7 @@ fmt.Printf(
 
 #### Instance Declarations
 An instance interface declares the _complete_ set of methods that may be called
-on an instance of a concrete class.  This may include the methods declared in
+on an _instance_ of a concrete class.  This may include the methods declared in
 one or more aspect interfaces.  For example, our concrete `Angle` class must
 support the `Angular` aspect interface as specified in the `AngleLike` instance
 interface:
@@ -1134,8 +1130,9 @@ fmt.Printf(
 ```
 ⚠️  Notice that the actual type returned by the `GetClass()` method is the
 concrete type `*example.angleClass_` rather than the abstract interface
-`AngleClassLike`.  As mentioned earlier, Go interfaces are implicit and
-determined by the methods a class implements rather than declared explicitly.
+`AngleClassLike`.  This is because—as mentioned earlier—Go interfaces are
+implicit and determined by the methods a class implements rather than declared
+explicitly.
 
 Let's take a look at an instance declaration that uses the Go `struct` type to
 encapsulate _multiple_ attributes.  An instance interface for a purely
@@ -1204,13 +1201,13 @@ the new method.  This is a pretty useful technique!
 
 #### Aspect Declarations
 We use the concept of an aspect interface to group together a set of cohesive
-instance methods declarations that highlight a single aspect of a class.  A
-well designed aspect interface conveys this cohesiveness quickly and concisely.
-Again, aspect interfaces are named using an adjective phrase—but without
+instance method declarations that highlight a single aspect of a class.  A well
+designed aspect interface conveys this cohesiveness quickly and concisely.
+Once again, aspect interfaces are named using an adjective phrase—but without
 any suffix.
 
 The aspect interface referred to in our `Angle` class instance declaration above
-is as follows:
+is defined as follows:
 ```go
 // ASPECT DECLARATIONS
 
@@ -1308,9 +1305,9 @@ generic `Sequential[V]` aspect interface where the sequential generic value type
 method signature.  Again, each interface only depends on other abstract types.
 
 This completes our discussion of the three kinds of the abstract interfaces:
- * [class](#class-interface)
- * [instance](#instance-interface)
- * [aspect](#aspect-interface)
+ * [class](#class-declarations)
+ * [instance](#instance-declarations)
+ * [aspect](#aspect-declarations)
 
 ## Classes
 Thus far, we have only discussed the package abstractions—what classes look like

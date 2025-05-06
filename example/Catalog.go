@@ -116,7 +116,7 @@ func (v *catalog_[V]) GetClass() CatalogClassLike[V] {
 func (v *catalog_[V]) SortValues() {
 	var catalogClass = catalogClass[V]()
 	var ranker = catalogClass.ranker_
-	var arrayClass = ArrayClass[AssociationLike[Identifier, V]]()
+	var arrayClass = arrayClass[AssociationLike[Identifier, V]]()
 	var associations = arrayClass.Array(v.associations_)
 	associations.SortValuesWithRanker(ranker)
 	v.associations_ = associations.AsArray()
@@ -130,11 +130,11 @@ func (v *catalog_[V]) GetKeys() Sequential[Identifier] {
 	var size = len(v.keys_)
 	var keys = make([]Identifier, size)
 	var index int
-	for key, _ := range v.keys_ {
+	for key := range v.keys_ {
 		keys[index] = key
 		index++
 	}
-	var arrayClass = ArrayClass[Identifier]()
+	var arrayClass = arrayClass[Identifier]()
 	var array = arrayClass.Array(keys)
 	return array
 }
@@ -161,7 +161,7 @@ func (v *catalog_[V]) SetValue(
 		association.SetValue(value)
 	} else {
 		// Add the new association to the catalog.
-		var associationClass = AssociationClass[Identifier, V]()
+		var associationClass = associationClass[Identifier, V]()
 		var association = associationClass.Association(key, value)
 		v.keys_[key] = association
 		var size = len(v.keys_)

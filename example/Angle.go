@@ -113,7 +113,7 @@ func (v angle_) InUnits(
 	units Units,
 ) float64 {
 	var total float64
-	var angleClass = AngleClass()
+	var angleClass = angleClass()
 	var base = angleClass.Tau().GetIntrinsic()
 	switch units {
 	case Degrees:
@@ -143,7 +143,7 @@ func (v angle_) GetParts() (
 // Private Methods
 
 func (c *angleClass_) normalizeValue(value float64) float64 {
-	var tau = 2.0 * mat.Pi
+	var tau = c.tau_.GetIntrinsic()
 	if value <= -tau || value >= tau {
 		// Normalize the value to the range (-τ..τ).
 		value = mat.Remainder(value, tau)

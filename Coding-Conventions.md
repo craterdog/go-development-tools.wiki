@@ -1322,12 +1322,12 @@ Classes represent well defined "things", so classes are named using _noun_
 phrases.  Each class is exported by the package containing it so a class name
 must begin with an _uppercase_ letter.  Each concrete class implementation
 should reside in its own file within the package directory with the same name as
-the class, but starting with a _lowercase_ letter.
+the class including the uppercase first letter.
 
-⚠️  Since the class constructors for each class are promoted to the module-level,
-you should never have the same class name in two different packages _within_
-the same module.  It is fine to have the same class name across _different_
-modules, however.
+⚠️  Since the constructors for each class are promoted to the module-level, you
+should never have the same class name in two different packages _within_ the
+same module.  It is fine to have the same class name across _different_ modules,
+however.
 
 ### Class API
 Each concrete class file implements all the methods found it the class and
@@ -1375,10 +1375,10 @@ import (
 // Attribute Methods
 ...
 
-// An Aspects Methods
+// An Aspect's Methods
 ...
 
-// Another Aspects Methods
+// Another Aspect's Methods
 ...
 
 // PROTECTED INTERFACE
@@ -1500,7 +1500,7 @@ func (c *angleClass_) AngleFromString(
 method is the _class itself_ rather than specific instances of a class as with
 instance methods.  The signature of each class method will have the form shown
 above.  To make it easy to spot the class target in each class method
-implementation we use the single character variable "c" (for "class") for the
+implementation we use the single character variable "c" (as in "class") for the
 name of the class target.  Also, since the class target is a Go structure it is
 passed by reference "*" into each class method.
 
@@ -1680,7 +1680,7 @@ func (v angle_) IsZero() bool {
 ```
 ⚠️  The signature of each instance method for an intrinsic class will have the
 form shown above.  To make it easy to spot the instance value target in each
-instance method implementation we use the single character variable "v" (for
+instance method implementation we use the single character variable "v" (as in
 "value") for the name of the instance value target.  Since—in this case—the
 instance value target is an intrinsic Go data type it is passed by value (no
 "*") into an instance method.
@@ -1820,7 +1820,7 @@ func (v angle_) InUnits(
 	units Units,
 ) float64 {
 	var total float64
-	var angleClass = AngleClass()
+	var angleClass = angleClass()
 	var base = angleClass.Tau().GetIntrinsic()
 	switch units {
 	case Degrees:
@@ -1846,9 +1846,9 @@ func (v angle_) GetParts() (
 }
 ```
 ⚠️  Notice that the `AsNormalized()` method implementation uses a private
-`normalizeValue(value float64)` method which we will see later in this document.
-Also, since the `GetParts()` method has named multi-value results, those results
-are declared implicitly and can be returned automatically.
+`normalizeValue(value float64)` class method which we will see later in this
+document.  Also, since the `GetParts()` method has named multi-value results,
+those results are declared implicitly and can be returned automatically.
 
 Our next example shows how the `Array[V]` concrete class implements the
 `Sequential[V]` aspect interface:
@@ -1875,7 +1875,7 @@ method transforms the state of an instance value into a different type of value.
 The name of a transformer method always begins with "As" followed by the desired
 type name.
 
-The last example shows how the `Catalog[V]` concrete class implements the
+Our last example shows how the `Catalog[V]` concrete class implements the
 `Associative[K, V]` aspect interface with the generic `K` type bound to the
 `Identifier` type:
 ```go
@@ -1885,11 +1885,11 @@ func (v *catalog_[V]) GetKeys() Sequential[Identifier] {
 	var size = len(v.keys_)
 	var keys = make([]Identifier, size)
 	var index int
-	for key, _ := range v.keys_ {
+	for key := range v.keys_ {
 		keys[index] = key
 		index++
 	}
-	var arrayClass = ArrayClass[Identifier]()
+	var arrayClass = arrayClass[Identifier]()
 	var array = arrayClass.Array(keys)
 	return array
 }
@@ -1916,7 +1916,7 @@ func (v *catalog_[V]) SetValue(
 		association.SetValue(value)
 	} else {
 		// Add the new association to the catalog.
-		var associationClass = AssociationClass[Identifier, V]()
+		var associationClass = associationClass[Identifier, V]()
 		var association = associationClass.Association(key, value)
 		v.keys_[key] = association
 		var size = len(v.keys_)
@@ -1960,7 +1960,7 @@ of an angle.
 // Private Methods
 
 func (c *angleClass_) normalizeValue(value float64) float64 {
-	var tau = 2.0 * mat.Pi
+	var tau = c.tau_.GetIntrinsic()
 	if value <= -tau || value >= tau {
 		// Normalize the value to the range (-τ..τ).
 		value = mat.Remainder(value, tau)
@@ -2095,7 +2095,7 @@ class by adding instance methods that implement an instance interface while
 preserving its intrinsic Go data type compatibility with the built-in operations
 for the Go language.
 
-Now we show an example of the second kind of instance target.  A protected Go
+Next we show an example of the second kind of instance target.  A protected Go
 `struct` type declaration is used to define each instance of our
 `Association[K, V]` concrete class:
 ```go
@@ -2142,11 +2142,13 @@ class constants declared.
 
 #### Class Reference
 We have seen [earlier](#principal-methods) in this document that the
-implementation of the`GetClass()` instance method always delegates to a
-protected function that returns a reference to the class for that instance.  Now
-it is time to take a look at the possible implementations of that function.
+implementation of the class access function and the `GetClass()` instance method
+always delegates to a protected function that returns a reference to the class
+object.  Now it is time to take a look at the possible implementations of that
+protected function.
 
-The first example is from our `Angle` class:
+The first example is from our `Angle` class with the protected `angleClass()`
+function as follows:
 ```go
 // Class Reference
 
@@ -2160,7 +2162,7 @@ var angleClassReference_ = &angleClass_{
 	tau_: angle_(2.0 * mat.Pi),
 }
 ```
-The `angleClass()` function simply returns a reference to a protected,
+The `angleClass()` function simply returns a reference to the protected,
 shared class structure containing the initialized class constants.
 
 But what about a class that uses generics?  There needs to be a different shared
@@ -2261,13 +2263,13 @@ exported namespaces:
    * [Protected Interface](#protected-interface)
 
 We demonstrated each of these concepts using the following example classes:
- * [Angle](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/angle.go)
- * [Array](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/array.go)
- * [Association](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/association.go)
- * [Catalog](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/examples/package/catalog.go)
+ * [Angle](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/example/Angle.go)
+ * [Array](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/example/Array.go)
+ * [Association](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/example/Association.go)
+ * [Catalog](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/example/Catalog.go)
 
 Following this class-base model along with our coding conventions makes
-writing—and generating—good Go code modules easier to do, understand and
+writing—and generating—good Go code modules easier to produce, understand and
 maintain.
 
 We end the way we began—with our five maxims:

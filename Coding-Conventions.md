@@ -11,6 +11,12 @@ This document:
  * And recommends a template-driven [code generator](#code-generation) which
    generates concrete class files that follow these coding conventions.
 
+⚠️  This _alert_ symbol is used throughout the document to highlight novel
+concepts and to point out places where our coding conventions differ from the
+conventions recommended by the Go development team.  A reader who is very
+familiar with the Go language may want to focus their attention on the sections
+highlighted in this manner.
+
 ![Go Module](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/docs/images/Go%20Module.jpg)
 
 A quick example:
@@ -52,6 +58,11 @@ array.SortValuesWithRanker(
 // array: ["alpha" "beta" "delta" "gamma"]
 fmt.Printf("array: %q\n", array)
 ```
+⚠️  In this document we use the more common term "array" to refer to what the Go
+language refers to as a "slice".  The reason is that in general it is better to
+use Go slices verses Go arrays.  A slice is passed by value but t references its
+underlying array so that any changes made to the values in the array via the
+slice are preserved.
 
 ## Overview
 This document defines the coding conventions and idioms that are used in all
@@ -59,12 +70,6 @@ _Crater Dog Technologies™_ (aka "craterdog") `github` projects.  It also
 describes how to use a code generation tool to generate the concrete class
 implementations for each abstract class declared in a `package_api.go` file for
 the Go package providing the classes.
-
-⚠️  This alert symbol is used throughout the document to highlight novel concepts
-and to point out places where our coding conventions differ from the conventions
-recommended by the Go development team.  A reader who is very familiar with the
-Go language may want to focus their attention on the sections highlighted in
-this manner.
 
 The Go programming language is fairly simple and runs efficiently on most
 platforms.  But it is a low-level language like C—so we define a higher-level,

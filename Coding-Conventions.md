@@ -1038,18 +1038,18 @@ The following code demonstrates the use of the class methods for the `Angle`
 concrete class which implements the `AngleClassLike` class interface:
 ```go
 // Retrieve the angle class using the class access function.
-var angleClass = exa.AngleClass()
+var class = exa.AngleClass()
 
 // Retrieve the class constants using the class constant methods.
-var pi = angleClass.Pi()
-var tau = angleClass.Tau()
+var pi = class.Pi()
+var tau = class.Tau()
 
 // Call the class function methods.
-var cosineOfTau = angleClass.Cosine(tau)
-var piOverTwo = angleClass.Angle(pi.GetIntrinsic() / 2.0)
-var sineOfPiOverTwo = angleClass.Sine(piOverTwo)
-var piOverThree = angleClass.Angle(pi.GetIntrinsic() / 3.0)
-var tangentOfPiOverThree = angleClass.Tangent(piOverThree)
+var cosineOfTau = class.Cosine(tau)
+var piOverTwo = class.Angle(pi.GetIntrinsic() / 2.0)
+var sineOfPiOverTwo = class.Sine(piOverTwo)
+var piOverThree = class.Angle(pi.GetIntrinsic() / 3.0)
+var tangentOfPiOverThree = class.Tangent(piOverThree)
 fmt.Printf(
 	"cosine of tau: %f, sine of pi/2: %f, tangent of pi/3: %f\n",
 	cosineOfTau,
@@ -1108,10 +1108,10 @@ The following code demonstrates the use of the instance methods for the `Angle`
 concrete class which also implements the `AngleLike` class interface:
 ```go
 // Retrieve the angle class using the class access function.
-var angleClass = exa.AngleClass()
+var class = exa.AngleClass()
 
 // Retrieve a class constant using a class method.
-var pi = angleClass.Pi()
+var pi = class.Pi()
 
 // Call the principal instance methods on the constant.
 var class = pi.GetClass()
@@ -1233,10 +1233,10 @@ Since the `Angle` concrete class implements the `Angular` aspect interface we
 can make calls on that instance interface as follows:
 ```go
 // Retrieve the angle class using the class access function.
-var angleClass = exa.AngleClass()
+var class = exa.AngleClass()
 
 // Create an instance of an angle using a class constructor method.
-var angle = angleClass.Angle(-1.23)
+var angle = class.Angle(-1.23)
 
 // Call some instance methods on the angle.
 var normalized = angle.AsNormalized()
@@ -1711,24 +1711,23 @@ implementation of the `Array[V]` class:
 
 // Principal Methods
 
-func (v *array_[V]) GetClass() ArrayClassLike[V] {
+func (v array_[V]) GetClass() ArrayClassLike[V] {
 	return arrayClass[V]()
 }
 
-func (v *array_[V]) GetIntrinsic() []V {
+func (v array_[V]) GetIntrinsic() []V {
 	return []V(v)
 }
 
-func (v *array_[V]) SortValuesWithRanker(
+func (v array_[V]) SortValuesWithRanker(
 	ranker RankingFunction[V],
 ) {
-	v.sortValues([]V(v), ranker)
+	v.sortValues(ranker)
 }
 ```
 We again see in the example the `GetClass()` and `GetIntrinsic()` principal
 methods required by constrained classes.  But in this case the return type for
-each method includes generics.  Also, since arrays are passed by value we must
-include the "*" in the target instance value definition.
+each method includes generics.
 
 The `SortValuesWithRanker` method signature depends on the `RankingFunction`
 functional type declared earlier in the
@@ -1775,8 +1774,8 @@ func (v *association_[K, V]) SetValue(
 ```
 ⚠️  The signature of each instance method for a structural class will have the
 form shown above.  Again, the target value in an instance method for the
-encapsulated structure is named "v", but again in this case since it is passed
-as a reference to the structure so the value target _will_ include the "*".
+encapsulated structure is named "v", but in this case it is a reference to the
+structure so the value target _will_ include the "*".
 
 This example shows the implementations of the "getter" and "setter" methods
 declared earlier in this document in the instance interface section.  Getter and
@@ -1810,8 +1809,8 @@ aspect interface:
 // Angular Methods
 
 func (v angle_) AsNormalized() AngleLike {
-	var angleClass = angleClass()
-	var angle = angleClass.normalizeValue(v.GetIntrinsic())
+	var class = angleClass()
+	var angle = class.normalizeValue(v.GetIntrinsic())
 	return angle_(angle)
 }
 
@@ -1819,8 +1818,8 @@ func (v angle_) InUnits(
 	units Units,
 ) float64 {
 	var total float64
-	var angleClass = angleClass()
-	var base = angleClass.Tau().GetIntrinsic()
+	var class = angleClass()
+	var base = class.Tau().GetIntrinsic()
 	switch units {
 	case Degrees:
 		total = 360.0
@@ -1854,18 +1853,18 @@ Our next example shows how the `Array[V]` concrete class implements the
 ```go
 // Sequential[V] Methods
 
-func (v *array_[V]) IsEmpty() bool {
+func (v array_[V]) IsEmpty() bool {
 	var array = v.GetIntrinsic()
 	return len(array) == 0
 }
 
-func (v *array_[V]) GetSize() Ordinal {
+func (v array_[V]) GetSize() Ordinal {
 	var array = v.GetIntrinsic()
 	var size = Ordinal(len(array))
 	return size
 }
 
-func (v *array_[V]) AsArray() []V {
+func (v array_[V]) AsArray() []V {
 	return v.GetIntrinsic()
 }
 ```
@@ -1888,8 +1887,8 @@ func (v *catalog_[V]) GetKeys() Sequential[Identifier] {
 		keys[index] = key
 		index++
 	}
-	var arrayClass = arrayClass[Identifier]()
-	var array = arrayClass.Array(keys)
+	var class = arrayClass[Identifier]()
+	var array = class.Array(keys)
 	return array
 }
 
@@ -1915,8 +1914,8 @@ func (v *catalog_[V]) SetValue(
 		association.SetValue(value)
 	} else {
 		// Add the new association to the catalog.
-		var associationClass = associationClass[Identifier, V]()
-		var association = associationClass.Association(key, value)
+		var class = associationClass[Identifier, V]()
+		var association = class.Association(key, value)
 		v.keys_[key] = association
 		var size = len(v.keys_)
 		var associations = make([]AssociationLike[Identifier, V], size)
@@ -1979,8 +1978,8 @@ This private _class_ method is used in the implementation of the `Angle`
 concrete class's `angle.AsNormalized()` aspect _instance_ method:
 ```go
 func (v angle_) AsNormalized() AngleLike {
-	var angleClass = angleClass()
-	var angle = angleClass.normalizeValue(v.GetIntrinsic())
+	var class = angleClass()
+	var angle = class.normalizeValue(v.GetIntrinsic())
 	return angle_(angle)
 }
 ```
@@ -2015,14 +2014,13 @@ Our second example is one of the private _instance_ methods defined in the
 // two Go arrays of the same size rather than allocating new Go arrays for
 // each sub-array.  This results in stable O[nlog(n)] time and O[n] space
 // performance.
-func (c *arrayClass_[V]) sortValues(
-	values []V,
+func (v array_[V]) sortValues(
 	ranker RankingFunction[V],
 ) {
 	// Create a buffer Go array.
-	var length = len(values)
+	var length = len(v)
 	var buffer = make([]V, length)
-	copy(buffer, values) // Make a copy of the original unsorted Go array.
+	copy(buffer, v) // Make a copy of the original unsorted Go array.
 
 	// Iterate through sub-array widths of 2, 4, 8, ... length.
 	for width := 1; width < length; width *= 2 {
@@ -2046,17 +2044,17 @@ func (c *arrayClass_[V]) sortValues(
 			v.mergeArrays(
 				buffer[left:middle],
 				buffer[middle:right],
-				values[left:right],
+				v[left:right],
 				ranker,
 			)
 		}
 
 		// Swap the two Go arrays.
-		buffer, values = values, buffer
+		buffer, v = v, buffer
 	}
 
 	// Synchronize the two Go arrays.
-	copy(values, buffer) // Both Go arrays are now sorted.
+	copy(v, buffer) // Both Go arrays are now sorted.
 }
 
 func (c *arrayClass_[V]) mergeArrays(

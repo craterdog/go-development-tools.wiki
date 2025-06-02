@@ -84,7 +84,7 @@ func (v array_[V]) GetIntrinsic() []V {
 func (v array_[V]) SortValuesWithRanker(
 	ranker RankingFunction[V],
 ) {
-	v.sortValues([]V(v), ranker)
+	v.sortValues(ranker)
 }
 
 // Attribute Methods
@@ -159,13 +159,12 @@ func (v array_[V]) SetValues(
 // each sub-array.  This results in stable O[nlog(n)] time and O[n] space
 // performance.
 func (v array_[V]) sortValues(
-	values []V,
 	ranker RankingFunction[V],
 ) {
 	// Create a buffer Go array.
-	var length = len(values)
+	var length = len(v)
 	var buffer = make([]V, length)
-	copy(buffer, values) // Make a copy of the original unsorted Go array.
+	copy(buffer, v) // Make a copy of the original unsorted Go array.
 
 	// Iterate through sub-array widths of 2, 4, 8, ... length.
 	for width := 1; width < length; width *= 2 {
@@ -186,23 +185,23 @@ func (v array_[V]) sortValues(
 			}
 
 			// Sort and merge the sub-arrays.
-			v.mergeArrays(
+			arrayClass[V]().mergeArrays(
 				buffer[left:middle],
 				buffer[middle:right],
-				values[left:right],
+				v[left:right],
 				ranker,
 			)
 		}
 
 		// Swap the two Go arrays.
-		buffer, values = values, buffer
+		buffer, v = v, buffer
 	}
 
 	// Synchronize the two Go arrays.
-	copy(values, buffer) // Both Go arrays are now sorted.
+	copy(v, buffer) // Both Go arrays are now sorted.
 }
 
-func (v array_[V]) mergeArrays(
+func (c *arrayClass_[V]) mergeArrays(
 	left []V,
 	right []V,
 	merged []V,

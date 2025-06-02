@@ -20,10 +20,10 @@ import (
 )
 
 // Retrieve an abstract reference to a concrete class.
-var arrayClass = exa.ArrayClass[string]()
+var class = exa.ArrayClass[string]()
 
 // Construct an instance of the class.
-var array = arrayClass.Array(
+var array = class.Array(
 	[]string{
 		"alpha",
 		"beta",
@@ -285,11 +285,9 @@ using this approach:
 ├── collection
 │   ├── package_api.go
 │   ├── package_test.go
-│   ├── Array.go
 │   ├── Association.go
 │   ├── Catalog.go
 │   ├── List.go
-│   ├── Map.go
 │   ├── Queue.go
 │   ├── Set.go
 │   └── Stack.go
@@ -1610,16 +1608,16 @@ Any code module that is dependent upon the `Array[V]` class would utilize
 this class function by doing something like this:
 ```go
 // Retrieve the array class using the class access function.
-var arrayClass = exa.ArrayClass[string]()
+var class = exa.ArrayClass[string]()
 
 // Create a couple instances of arrays using a class constructor method.
-var first = arrayClass.Array(
+var first = class.Array(
 	[]string{
 		"alpha",
 		"beta",
 	},
 )
-var second = arrayClass.Array(
+var second = class.Array(
 	[]string{
 		"gamma",
 		"delta",
@@ -1627,7 +1625,7 @@ var second = arrayClass.Array(
 )
 
 // Call the class function method to merge the two arrays into a third array.
-var merged = arrayClass.Merge(first, second)
+var merged = class.Merge(first, second)
 fmt.Printf("merged: %q\n", merged)
 
 // merged: ["alpha" "beta" "gamma" "delta"]
@@ -1713,15 +1711,15 @@ implementation of the `Array[V]` class:
 
 // Principal Methods
 
-func (v array_[V]) GetClass() ArrayClassLike[V] {
+func (v *array_[V]) GetClass() ArrayClassLike[V] {
 	return arrayClass[V]()
 }
 
-func (v array_[V]) GetIntrinsic() []V {
+func (v *array_[V]) GetIntrinsic() []V {
 	return []V(v)
 }
 
-func (v array_[V]) SortValuesWithRanker(
+func (v *array_[V]) SortValuesWithRanker(
 	ranker RankingFunction[V],
 ) {
 	v.sortValues([]V(v), ranker)
@@ -1729,7 +1727,8 @@ func (v array_[V]) SortValuesWithRanker(
 ```
 We again see in the example the `GetClass()` and `GetIntrinsic()` principal
 methods required by constrained classes.  But in this case the return type for
-each method includes generics.
+each method includes generics.  Also, since arrays are passed by value we must
+include the "*" in the target instance value definition.
 
 The `SortValuesWithRanker` method signature depends on the `RankingFunction`
 functional type declared earlier in the
@@ -1776,8 +1775,8 @@ func (v *association_[K, V]) SetValue(
 ```
 ⚠️  The signature of each instance method for a structural class will have the
 form shown above.  Again, the target value in an instance method for the
-encapsulated structure is named "v", but in this case it is a reference to the
-structure so the value target _will_ include the "*".
+encapsulated structure is named "v", but again in this case since it is passed
+as a reference to the structure so the value target _will_ include the "*".
 
 This example shows the implementations of the "getter" and "setter" methods
 declared earlier in this document in the instance interface section.  Getter and
@@ -1855,18 +1854,18 @@ Our next example shows how the `Array[V]` concrete class implements the
 ```go
 // Sequential[V] Methods
 
-func (v array_[V]) IsEmpty() bool {
+func (v *array_[V]) IsEmpty() bool {
 	var array = v.GetIntrinsic()
 	return len(array) == 0
 }
 
-func (v array_[V]) GetSize() Ordinal {
+func (v *array_[V]) GetSize() Ordinal {
 	var array = v.GetIntrinsic()
 	var size = Ordinal(len(array))
 	return size
 }
 
-func (v array_[V]) AsArray() []V {
+func (v *array_[V]) AsArray() []V {
 	return v.GetIntrinsic()
 }
 ```
@@ -2016,7 +2015,7 @@ Our second example is one of the private _instance_ methods defined in the
 // two Go arrays of the same size rather than allocating new Go arrays for
 // each sub-array.  This results in stable O[nlog(n)] time and O[n] space
 // performance.
-func (v array_[V]) sortValues(
+func (c *arrayClass_[V]) sortValues(
 	values []V,
 	ranker RankingFunction[V],
 ) {
@@ -2060,7 +2059,7 @@ func (v array_[V]) sortValues(
 	copy(values, buffer) // Both Go arrays are now sorted.
 }
 
-func (v array_[V]) mergeArrays(
+func (c *arrayClass_[V]) mergeArrays(
 	left []V,
 	right []V,
 	merged []V,

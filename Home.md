@@ -99,14 +99,14 @@ Done.
 
 Tool: bin/format-model v7.1.0
   Parsing the following model file:
-    ./tst/go-collection-framework/v7/agent/package_api.go
+    ./tst/go-component-framework/v7/agent/package_api.go
   Validating the model...
   Formatting the model file...
 Done.
 
 Tool: bin/format-model v7.1.0
   Parsing the following model file:
-    ./tst/go-collection-framework/v7/collection/package_api.go
+    ./tst/go-component-framework/v7/collection/package_api.go
   Validating the model...
   Formatting the model file...
 Done.

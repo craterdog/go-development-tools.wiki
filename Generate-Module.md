@@ -18,7 +18,7 @@ $ bin/generate-module
 Tool: bin/generate-module v7.1.0
   Usage: bin/generate-module <moduleName> <wikiPath> <directory> <package>+
 
-$ module=go-collection-framework
+$ module=go-component-framework
 $ moduleName=github.com/craterdog/${module}/v7
 $ wikiPath=https://github.com/craterdog/${module}/wiki
 $ directory=./tst/${module}

@@ -713,7 +713,7 @@ import section informative.  Here is an example:
 ```go
 import (
 	fmt "fmt"
-	col "github.com/craterdog/go-collection-framework/v7"
+	col "github.com/craterdog/go-component-framework/v7"
 	cla "github.com/craterdog/go-class-model/v7"
 	osx "os"
 	str "strings"

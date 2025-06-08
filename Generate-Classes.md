@@ -14,7 +14,7 @@ $ bin/generate-classes
 Tool: bin/generate-classes v7.1.0
   Usage: bin/generate-classes <moduleName> <directory> <packageName>
 
-$ module=go-collection-framework
+$ module=go-component-framework
 $ directory=./tst/${module}
 $ moduleName=github.com/craterdog/${module}/v7
 

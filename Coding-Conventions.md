@@ -372,7 +372,7 @@ When importing a module into a program we include a three character alias for
 that module to make it easier to reference in the code:
 ```go
 import (
-	cla "github.com/craterdog/go-class-model/v7"
+	mod "github.com/craterdog/go-class-model/v7"
 )
 ```
 
@@ -487,7 +487,7 @@ import (
 // TYPE ALIASES
 ...
 
-// CLASS CONSTRUCTORS
+// CLASS ACCESSORS
 ...
 
 // GLOBAL FUNCTIONS
@@ -511,7 +511,7 @@ exported from each package to the module-level.  Then a single import of the
 module path will suffice:
 ```go
 import (
-	cla "github.com/craterdog/go-class-model/v7"
+	mod "github.com/craterdog/go-class-model/v7"
 )
 ```
 The next few sections describe how package promotion works.
@@ -578,10 +578,10 @@ package.  Access to this class object is provided by an accessor function which
 returns a reference to the single class object, for example:
 ```go
 import (
-	cla "github.com/craterdog/go-class-model/v7"
+	mod "github.com/craterdog/go-class-model/v7"
 )
 
-var class = cla.FormatterClass()
+var class = mod.FormatterClass()
 ```
 
 The actual constructors for a class defined in a package are methods which
@@ -624,17 +624,17 @@ passed in and is a function rather than a method which makes calling it simpler,
 for example, to create a new Token object:
 ```go
 import (
-	cla "github.com/craterdog/go-class-model/v7"
+	mod "github.com/craterdog/go-class-model/v7"
 )
 
 // Define the arguments.
 var line uint = 17
 var position uint = 23
-var type_ = cla.CommentToken
+var type_ = mod.CommentToken
 var value = "/* Hello World! */"
 
 // Call the constructor.
-var token = cla.Token(line, position, type_, value)
+var token = mod.Token(line, position, type_, value)
 ```
 ⚠️  Notice that in this example, since `type` is a Go keyword, we append an
 underscore to the parameter name.  We use this approach consistently for any
@@ -713,8 +713,8 @@ import section informative.  Here is an example:
 ```go
 import (
 	fmt "fmt"
-	col "github.com/craterdog/go-component-framework/v7"
-	cla "github.com/craterdog/go-class-model/v7"
+	fra "github.com/craterdog/go-component-framework/v7"
+	mod "github.com/craterdog/go-class-model/v7"
 	osx "os"
 	str "strings"
 )

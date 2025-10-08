@@ -4,7 +4,7 @@
 An existing `package_api.go` class model file can be parsed, validated and
 reformatted using the `bin/format-model` tool.
 
-![Model Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/docs/images/Model%20Reformatting.jpg)
+![Model Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/docs/images/ModelReformatting.jpg)
 
 ### Usage
 Here is a quick example of its usage:

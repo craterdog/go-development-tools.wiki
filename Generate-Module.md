@@ -5,7 +5,7 @@ The `package_api.go` files within each package directory for a module can be use
 generate a `module_api.go` file—located in the main directory of the module—using
 the bin/generate-module tool.
 
-![Module Generation](https://raw.githubusercontent.com/wiki/craterdog/go-code-generation/docs/images/Module%20Generation.jpg)
+![Module Generation](https://raw.githubusercontent.com/wiki/craterdog/go-code-generation/docs/images/ModuleGeneration.jpg)
 
 The generated `module_api.go` file _promotes_ the package exports from each package
 to the module level.

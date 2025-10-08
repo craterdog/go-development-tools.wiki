@@ -5,7 +5,7 @@ A valid `package_api.go` class model can be used to generate a class template fo
 the concrete class implementation of each abstract class defined in the class
 model using the `bin/generate-classes` tool.
 
-![Classes Generation](https://raw.githubusercontent.com/wiki/craterdog/go-code-generation/docs/images/Classes%20Generation.jpg)
+![Classes Generation](https://raw.githubusercontent.com/wiki/craterdog/go-code-generation/docs/images/ClassesGeneration.jpg)
 
 ### Usage
 Here is a quick example of its usage:

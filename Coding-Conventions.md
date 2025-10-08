@@ -17,7 +17,7 @@ conventions recommended by the Go development team.  A reader who is very
 familiar with the Go language may want to focus their attention on the sections
 highlighted in this manner.
 
-![Go Module](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/docs/images/Go%20Module.jpg)
+![Go Module](https://raw.githubusercontent.com/wiki/craterdog/go-class-model/docs/images/GoModule.jpg)
 
 A quick example:
 ```go

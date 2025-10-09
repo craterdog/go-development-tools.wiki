@@ -35,7 +35,7 @@ $ gofmt -w tst  # Run go fmt on the generated test files.
 The generated module can then be used to parse, validate and reformat any source
 file written in that language.
 
-![Source Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-development-tools/docs/images/SourceReformatting.jpg)
+![Source Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-code-generation/docs/images/SourceReformatting.jpg)
 
 ⚠️  Note that the validator and formatter classes will require customizations to
 handle any semantic and formatting requirements that are specific to the

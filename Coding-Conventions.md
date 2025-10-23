@@ -345,16 +345,16 @@ in a source code repository like `https://github.com/craterdog/go-class-model`.
 
 In fact, the above link refers to the source code repository for the Go class
 model project itself.  We will use code from the
-[/module_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/module_api.go)
+[/module_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v8/module_api.go)
 file for this repository as examples while discussing how Go modules fit into
 our Go class model approach.
 
 The Go class model project contains the two packages that are referenced by the
 `module_api.go` file:
- * [/ast/package_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/ast/package_api.go)
+ * [/ast/package_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v8/ast/package_api.go)
    declares the structural classes representing the _abstract syntax tree_ (AST)
    for class models defined in a `package_api.go` file.
- * [/grammar/package_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v7/grammar/package_api.go)
+ * [/grammar/package_api.go](https://raw.githubusercontent.com/craterdog/go-class-model/refs/heads/main/v8/grammar/package_api.go)
    declares the agent classes allowing class models defined in a `package_api.go`
    file to be parsed, validated and reformatted in a canonical way.
 
@@ -372,7 +372,7 @@ When importing a module into a program we include a three character alias for
 that module to make it easier to reference in the code:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v7"
+	mod "github.com/craterdog/go-class-model/v8"
 )
 ```
 
@@ -502,8 +502,8 @@ multiple import statements—each with the same module path but with different
 package names, for example:
 ```go
 import (
-	ast "github.com/craterdog/go-class-model/v7/ast"
-	gra "github.com/craterdog/go-class-model/v7/grammar"
+	ast "github.com/craterdog/go-class-model/v8/ast"
+	gra "github.com/craterdog/go-class-model/v8/grammar"
 )
 ```
 Our `module_api.go` file promotes the type declarations and class constructors
@@ -511,7 +511,7 @@ exported from each package to the module-level.  Then a single import of the
 module path will suffice:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v7"
+	mod "github.com/craterdog/go-class-model/v8"
 )
 ```
 The next few sections describe how package promotion works.
@@ -578,7 +578,7 @@ package.  Access to this class object is provided by an accessor function which
 returns a reference to the single class object, for example:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v7"
+	mod "github.com/craterdog/go-class-model/v8"
 )
 
 var class = mod.FormatterClass()
@@ -595,10 +595,10 @@ A single class may have multiple constructor methods taking different arguments.
 constructor function—for each concrete class constructor—in the `module_api.go`
 file.  Each constructor function delegates the construction process to the
 actual concrete class constructor defined in a package.  Here is how this is
-done in our `go-class-model/v7/module_api.go` file:
+done in our `go-class-model/v8/module_api.go` file:
 ```go
 import (
-	gra "github.com/craterdog/go-class-model/v7/grammar"
+	gra "github.com/craterdog/go-class-model/v8/grammar"
 )
 ...
 
@@ -624,7 +624,7 @@ passed in and is a function rather than a method which makes calling it simpler,
 for example, to create a new Token object:
 ```go
 import (
-	mod "github.com/craterdog/go-class-model/v7"
+	mod "github.com/craterdog/go-class-model/v8"
 )
 
 // Define the arguments.
@@ -644,7 +644,7 @@ handle this case for you automatically.
 #### Global Functions
 A `module_api.go` file may also define some global functions that "up-level"
 some of the functionality implemented in the packages.  Here are a couple
-examples from our example `go-class-model/v7/module_api.go` file:
+examples from our example `go-class-model/v8/module_api.go` file:
 ```go
 // GLOBAL FUNCTIONS
 
@@ -677,10 +677,10 @@ done directly by appending the package name to the module path in the `import`
 statement:
 ```go
 import (
-	gra "github.com/craterdog/go-class-model/v7/grammar"
+	gra "github.com/craterdog/go-class-model/v8/grammar"
 )
 ```
-In this example, the module name is "github.com/craterdog/go-class-model/v7" and
+In this example, the module name is "github.com/craterdog/go-class-model/v8" and
 the package name is "grammar".  The short-hand notation for referencing this
 package in the code is "gra", for example:
 ```go
@@ -713,8 +713,8 @@ import section informative.  Here is an example:
 ```go
 import (
 	fmt "fmt"
-	fra "github.com/craterdog/go-component-framework/v7"
-	mod "github.com/craterdog/go-class-model/v7"
+	fra "github.com/craterdog/go-collection-framework/v8"
+	mod "github.com/craterdog/go-class-model/v8"
 	osx "os"
 	str "strings"
 )
@@ -779,7 +779,7 @@ on interfaces, not on each other.
 package grammar
 
 import (
-	ast "github.com/craterdog/go-class-model/v7/ast"
+	ast "github.com/craterdog/go-class-model/v8/ast"
 	...
 )
 

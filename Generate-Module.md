@@ -15,16 +15,16 @@ Here is a quick example of its usage:
 
 ```console
 $ bin/generate-module
-Tool: bin/generate-module v7.1.0
+Tool: bin/generate-module v8.1.0
   Usage: bin/generate-module <moduleName> <wikiPath> <directory> <package>+
 
-$ module=go-component-framework
-$ moduleName=github.com/craterdog/${module}/v7
+$ module=go-collection-framework
+$ moduleName=github.com/craterdog/${module}/v8
 $ wikiPath=https://github.com/craterdog/${module}/wiki
 $ directory=./tst/${module}
 
-$ bin/generate-module ${moduleName} ${wikiPath} ${directory}/v7/ agent collection
-Tool: bin/generate-module v7.1.0
+$ bin/generate-module ${moduleName} ${wikiPath} ${directory}/v8/ agent collection
+Tool: bin/generate-module v8.1.0
   Analyzing the following packages...
     agent/package_api.go
     collection/package_api.go

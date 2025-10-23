@@ -46,8 +46,8 @@ Cloning into 'go-development-tools'...
 $ cd go-development-tools
 
 $ ls
-etc      go.sum    README.md   tst
-go.mod   LICENSE   src
+LICENSE		bin		go.mod		src
+README.md	etc		go.sum		tst
 
 $ etc/build.sh
 Removing the old binaries...
@@ -67,3 +67,6 @@ Compiling the following tools:
 Done.
 
 ```
+
+To learn how to use each command-line tool, click on links listed in the side
+bar in the upper right corner [↗️](Home) of this page.

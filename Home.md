@@ -56,14 +56,17 @@ Done.
 Updating the dependencies...
 Done.
 
-Compiling the following tools:
+Compiling the following language syntax tools:
   create-syntax
   format-syntax
+  generate-project
+Done.
+
+Compiling the following class model tools:
   create-model
   format-model
   generate-classes
   generate-module
-  generate-project
 Done.
 
 ```

@@ -14,21 +14,31 @@ $ bin/generate-project
 Tool: bin/generate-project v8.1.0
   Usage: bin/generate-project <moduleName> <wikiPath> <directory>
 
-$ module=go-class-model
-$ moduleName=github.com/craterdog/${module}/v8
-$ wikiPath=https://github.com/craterdog/${module}/wiki
+$ module=go-example-project/v2
+$ moduleName=github.com/craterdog/${module}
+$ wikiPath=https://github.com/craterdog/go-example-project/wiki
 $ directory=./tst/${module}
 
-$ bin/generate-project ${moduleName} ${wikiPath} ${directory}/v8/
+$ bin/generate-project ${moduleName} ${wikiPath} ${directory}
 Tool: bin/generate-project v8.1.0
-  Parsing ./tst/go-class-model/v8/syntax.cdsn...
+  Parsing ./tst/go-example-project/v2/syntax.cdsn...
   Validating the syntax...
-  Generating ./tst/go-class-model/v8/ast/package_api.go...
-  Generating ./tst/go-class-model/v8/grammar/package_api.go...
-  Generating ./tst/go-class-model/v8/module_api.go...
+  Generating ./tst/go-example-project/v2/ast/package_api.go...
+  Generating ./tst/go-example-project/v2/grammar/package_api.go...
+  Generating ./tst/go-example-project/v2/module_api.go...
 Done.
 
-$ gofmt -w tst  # Run go fmt on the generated test files.
+$ cd ${directory}
+$ gofmt -w .
+
+$ cat <<EOF > go.mod
+module ${moduleName}
+
+go 1.25
+EOF
+
+$ go mod tidy
+
 ```
 ⚠️  Any errors in the format of the `syntax.cdsn` file will be flagged.
 

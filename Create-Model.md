@@ -8,18 +8,18 @@ A new example `package_api.go` class model file can be created using the
 Here is a quick example of its usage:
 ```console
 $ bin/create-model
-Tool: bin/create-model v8.1.0
+Tool: bin/create-model v8.x.0
   Usage: bin/create-model <moduleName> <wikiPath> <packageName> <directory>
 
-$ module=go-example-project
-$ moduleName=github.com/craterdog/${module}/v2
-$ wikiPath=https://github.com/craterdog/${module}/wiki
+$ module=go-example-package/v2
+$ moduleName=github.com/craterdog/${module}
+$ wikiPath=https://github.com/craterdog/go-example-package/wiki
 $ packageName=example
 $ directory=./tst/${module}
 
 $ bin/create-model ${moduleName} ${wikiPath} ${packageName} ${directory}
-Tool: bin/create-model v8.1.0
-  Generating ./tst/go-example-project/v2/example/package_api.go...
+Tool: bin/create-model v8.x.0
+  Generating ./tst/go-example-package/v2/example/package_api.go...
 Done.
 ```
 

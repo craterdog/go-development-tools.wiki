@@ -11,7 +11,7 @@ the `bin/generate-project` tool.
 Here is a quick example of its usage:
 ```console
 $ bin/generate-project
-Tool: bin/generate-project v8.1.0
+Tool: bin/generate-project v8.x.0
   Usage: bin/generate-project <moduleName> <wikiPath> <directory>
 
 $ module=go-example-project/v2
@@ -20,7 +20,7 @@ $ wikiPath=https://github.com/craterdog/go-example-project/wiki
 $ directory=./tst/${module}
 
 $ bin/generate-project ${moduleName} ${wikiPath} ${directory}
-Tool: bin/generate-project v8.1.0
+Tool: bin/generate-project v8.x.0
   Parsing ./tst/go-example-project/v2/syntax.cdsn...
   Validating the syntax...
   Generating ./tst/go-example-project/v2/ast/package_api.go...

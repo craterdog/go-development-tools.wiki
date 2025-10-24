@@ -15,23 +15,33 @@ Here is a quick example of its usage:
 
 ```console
 $ bin/generate-module
-Tool: bin/generate-module v8.1.0
+Tool: bin/generate-module v8.x.0
   Usage: bin/generate-module <moduleName> <wikiPath> <directory> <package>+
 
-$ module=go-collection-framework
-$ moduleName=github.com/craterdog/${module}/v8
-$ wikiPath=https://github.com/craterdog/${module}/wiki
+$ module=go-example-package/v2
+$ moduleName=github.com/craterdog/${module}
+$ wikiPath=https://github.com/craterdog/go-example-package/wiki
 $ directory=./tst/${module}
+$ packageName=example
 
-$ bin/generate-module ${moduleName} ${wikiPath} ${directory}/v8/ agent collection
-Tool: bin/generate-module v8.1.0
+$ bin/generate-module ${moduleName} ${wikiPath} ${directory} ${packageName}
+Tool: bin/generate-module v8.x.0
   Analyzing the following packages...
-    agent/package_api.go
-    collection/package_api.go
+    example/package_api.go
   Generating the module_api.go file...
 Done.
 
-$ gofmt -w tst  # Run go fmt on the generated test files.
+$ cd ${directory}
+$ gofmt -w .
+
+$ cat <<EOF > go.mod
+module ${moduleName}
+
+go 1.25
+EOF
+
+$ go mod tidy
+
 ```
 The generated `module_api.go` file is fully functional and requires no additional
 changes to be used.  However, global functions may be added if desired.

@@ -11,26 +11,35 @@ model using the `bin/generate-classes` tool.
 Here is a quick example of its usage:
 ```console
 $ bin/generate-classes
-Tool: bin/generate-classes v8.1.0
+Tool: bin/generate-classes v8.x.0
   Usage: bin/generate-classes <moduleName> <directory> <packageName>
 
-$ module=go-collection-framework
+$ module=go-example-package/v2
+$ moduleName=github.com/craterdog/${module}
 $ directory=./tst/${module}
-$ moduleName=github.com/craterdog/${module}/v8
+$ packageName=example
 
-$ bin/generate-classes ${moduleName} ${directory}/v8/ collection
-Tool: bin/generate-classes v8.1.0
+$ bin/generate-classes ${moduleName} ${directory} ${packageName}
+Tool: bin/generate-classes v8.x.0
   Validating the package_api.go file...
   Generating the following classes...
-    collection/Association.go
-    collection/Catalog.go
-    collection/List.go
-    collection/Queue.go
-    collection/Set.go
-    collection/Stack.go
+    example/Angle.go
+    example/Array.go
+    example/Association.go
+    example/Catalog.go
+    example/Iterator.go
 Done.
 
-$ gofmt -w tst  # Run go fmt on the generated test files.
+$ cd ${directory}
+$ gofmt -w .
+
+$ cat <<EOF > go.mod
+module ${moduleName}
+
+go 1.25
+EOF
+
+$ go mod tidy
 ```
 ⚠️  Any errors in the format of the `package_api.go` file will be flagged.
 

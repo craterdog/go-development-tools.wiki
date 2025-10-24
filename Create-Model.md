@@ -23,5 +23,5 @@ Tool: bin/create-model v8.x.0
 Done.
 ```
 
-Click [here](https://raw.githubusercontent.com/craterdog/go-development-tools/refs/heads/main/tst/go-example-project/v2/example/package_api.go)
+Click [here](https://github.com/craterdog/go-development-tools/blob/main/tst/go-example-package/v2/example/package_api.go)
 to see an example `package_api.go` class model file.

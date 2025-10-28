@@ -1,4 +1,4 @@
-<img src="https://craterdog.com/images/CraterDog.png" width="30%">
+[<img src="https://craterdog.com/images/CraterDog.png" width="30%">](https://craterdog.com)
 
 #### Format Syntax
 An existing syntax notation file can be parsed, validated and reformatted using
